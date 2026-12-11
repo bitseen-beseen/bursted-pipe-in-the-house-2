@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>bursted-pipe-in-the-house-2</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+:root{--bg:#fff;--fg:#1c1c1e;--mut:#6b7280;--bd:#d9dce1;--card:#fff;--acc:#2563eb;--ok:#16a34a;--bad:#dc2626;--orange:#ea8a00;--purple:#a855f7}
+@media (prefers-color-scheme:dark){:root{--bg:#121316;--fg:#e8e8ea;--mut:#9aa0aa;--bd:#2f3340;--card:#1a1c21;--acc:#6ea0ff;--ok:#4ade80;--bad:#f87171;--orange:#fb9a3c;--purple:#c084fc}}
+@media print{:root{--bg:#fff;--fg:#000;--mut:#444;--bd:#bbb;--card:#fff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{max-width:780px;margin:0 auto;padding:12px 14px 4px;text-align:center}
+h1{font-size:1.25rem;margin:0 0 2px}
+.sub{color:var(--mut);font-size:.8rem}
+main{max-width:780px;margin:0 auto;padding:6px 14px 60px}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.tb{border:1px solid var(--bd);background:var(--card);border-radius:8px;padding:5px 12px}
+.tb.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.tb:disabled{opacity:.45;cursor:default}
+.tb:active:not(:disabled){filter:brightness(.9)}
+.meta{color:var(--mut);font-size:.8rem;margin-bottom:6px}
+.fq-muted{color:var(--mut);font-size:.85rem}
+.fq-center{text-align:center}
+.fq-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.fq-rl{min-width:90px;color:var(--mut);font-size:.85rem}
+.fq-h{margin:12px 0 2px;color:var(--mut);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;text-align:center}
+.fq-head{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--mut);font-size:.85rem;height:1.6em;margin:6px 0}
+.fq-hl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fq-timer{flex:none;min-width:12ch;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fq-strip{display:flex;gap:1px;align-items:flex-end;height:10px;margin:4px 0}
+.fq-strip div{flex:1;border-radius:1px;background:var(--bd);height:6px}
+.fq-qbox{margin:10px 0}
+.fq-qbox p,.fq-sol p,.fq-btn p{margin:.4em 0}
+.fq-btn{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;margin:5px 0;padding:10px 12px;min-height:44px;border:1px solid var(--bd);border-radius:8px;background:transparent;line-height:1.35;overflow-wrap:anywhere;-webkit-user-select:none;user-select:none}
+.fq-btn strong{flex:none}
+.fq-btn>span{flex:1;min-width:0}
+.fq-btn:disabled{opacity:1;cursor:default}
+.fq-btn.pick{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.fq-btn.ok{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok)}
+.fq-btn.bad{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
+.fq-res{margin:8px 0;font-weight:600}.fq-res.good{color:var(--ok)}.fq-res.nope{color:var(--bad)}
+.fq-sol{margin-top:6px;border-top:1px dashed var(--bd);padding-top:6px}
+.fq-sol summary,details>summary{cursor:pointer}
+.fq-sol summary{color:var(--acc)}
+.fq-nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:4px;margin:4px 0}
+.fq-nav button{width:100%;min-width:0;margin:0;padding:6px 0;min-height:38px;text-align:center;font-variant-numeric:tabular-nums;border:1px solid var(--bd);border-radius:6px;background:transparent}
+.fq-nav button.todo{border-style:dashed;color:var(--mut)}
+.fq-nav button.skip{border:1px dashed var(--orange);color:var(--orange)}
+.fq-nav button.pick{background:var(--acc);border-color:var(--acc);color:#fff}
+.fq-nav button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.fq-nav button.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.fq-nav button.cur{outline:2px solid var(--acc);outline-offset:1px}
+.fq-notice{border:1px solid var(--orange);border-radius:6px;padding:8px 10px;margin:10px 0}
+.fq-combo{display:flex;align-items:center;gap:8px;min-height:1.8em;margin:4px 0;font-variant-numeric:tabular-nums;transform-origin:left center}
+.fq-combo b{font-size:1.15em}
+.fq-combo.hot b{color:var(--orange)}
+.fq-combo.fire b{color:var(--bad)}
+.fq-combo.max b{color:var(--purple)}
+.fq-combo.pop{animation:cpop .35s ease-out}
+.fq-combo.lost{animation:cshake .4s}
+.fq-combo.lost b{color:var(--bad)}
+@keyframes cpop{0%{transform:scale(1)}40%{transform:scale(1.3)}100%{transform:scale(1)}}
+@keyframes cshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.fq-combo{animation:none!important}}
+.fl-time{font-variant-numeric:tabular-nums;font-weight:600;margin:10px 0 2px}
+.fl-bar{height:6px;border-radius:3px;background:var(--bd);overflow:hidden;margin:2px 0 6px}
+.fl-bar div{height:100%;width:100%;background:var(--acc)}
+.fq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:6px;flex:1;min-width:0}
+.fq-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:7px 9px;min-width:0;overflow:hidden;border:1px solid var(--bd);border-radius:8px;background:var(--card)}
+.fq-card.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.fq-ct{font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:.78rem}
+.fq-cd{font-size:.7rem;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.fq-stats{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;margin:4px 0}
+.fq-stat{text-align:center}
+.fq-stat b{display:block;font-size:1.3rem}
+.fq-setup{margin-top:10px}
+.fq-setup input[type=number]{width:84px;padding:4px 6px;border:1px solid var(--bd);border-radius:6px;background:var(--card)}
+.fq-setup select{padding:4px 6px;border:1px solid var(--bd);border-radius:6px;background:var(--card)}
+.fq-qc{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin:12px 0}
+.th{font-size:1.05rem;margin:22px 0 0;padding-bottom:4px;border-bottom:2px solid var(--acc)}
+table{border-collapse:collapse;margin:.4em 0}td,th{border:1px solid var(--bd);padding:3px 8px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace}
+footer{max-width:780px;margin:0 auto;padding:0 14px 16px;color:var(--mut);font-size:.8rem}
+.ban-wrap{display:flex;justify-content:center;max-width:780px;margin:0 auto;padding:14px 14px 0}
+.ban{font:clamp(6px,3vw,14px)/1.05 ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;white-space:pre;overflow:hidden;width:fit-content;max-width:100%;margin:0;padding:0;text-align:left;background-image:linear-gradient(90deg,#e93147,#ec7500);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body.cols main.read{column-count:2;column-gap:16px}
+body.cols .fq-qc{break-inside:avoid}
+@media print{.noprint,.fq-head,.fq-strip,footer{display:none}body{font-size:11pt}.fq-qc{break-inside:avoid}.fq-sol summary{color:#000}.th{break-after:avoid}}
+</style></head><body>
+<div class="ban-wrap"><pre class="ban">███████╗███████╗███╗   ██╗██████╗ ██╗███████╗
+██╔════╝██╔════╝████╗  ██║██╔══██╗██║██╔════╝
+█████╗  █████╗  ██╔██╗ ██║██████╔╝██║███████╗
+██╔══╝  ██╔══╝  ██║╚██╗██║██╔══██╗██║╚════██║
+██║     ███████╗██║ ╚████║██║  ██║██║███████║
+╚═╝     ╚══════╝╚═╝  ╚═══╝╚═╝  ╚═╝╚═╝╚══════╝
+                                 - C.D. ZASPA</pre></div>
+<header><h1>bursted-pipe-in-the-house-2</h1><div class="sub">44 questions in the bank &middot; made 2026-12-11</div></header>
+<main id="app"></main>
+<footer>Pick a mode and how many questions you want; each new set uses questions you have not seen yet this round, and when the bank runs out a new round starts. Practice: tap a choice to see the answer (combo streak and win rate count here). Exam: answer everything, then Submit. Flash: timed guess, then the answer, then it moves on by itself. Read: answers and solutions shown. Your progress is saved on this device, so a reload will not lose it. Formulas need internet.</footer>
+<script>
+var DATA=[{"t":"pumps","q":"\u003cp>A double-suction water pump moving $300\\text{ gal/sec}$ ($1.1\\text{ kL/s}$) turns at $900\\text{ rpm}$. The pump adds $20\\text{ ft}$ ($7\\text{ m}$) of head to the water. The specific speed is most nearly\u003c/p>","c":[["A","$3000\\text{ rpm}$ ($52\\text{ rpm}$)"],["B","$6000\\text{ rpm}$ ($100\\text{ rpm}$)"],["C","$9000\\text{ rpm}$ ($160\\text{ rpm}$)"],["D","$12{,}000\\text{ rpm}$ ($210\\text{ rpm}$)"]],"a":"C","s":"\u003cp>For a double-suction pump, each side handles half the flow: $N_s = \\dfrac{N\\sqrt{Q/2}}{H^{3/4}}$ with $Q$ in gpm.\u003c/p>\u003col>\u003cli>$Q = 300(60) = 18{,}000\\text{ gpm}$, so $Q/2 = 9000\\text{ gpm}$ and $\\sqrt{9000} = 94.87$\u003c/li>\u003cli>$H^{3/4} = 20^{0.75} = 9.457$\u003c/li>\u003cli>$N_s = \\dfrac{(900)(94.87)}{9.457} = 9028\\text{ rpm}$\u003c/li>\u003c/ol>\u003cp>\u003cstrong>Answer:\u003c/strong> C ($9000\\text{ rpm}$)\u003c/p>"},{"t":"non-conventional-power-plant","q":"\u003cp>A wind turbine and generator powers an off-grid load. The turbine has a power coefficient of $0.45$ and a rotor diameter of $35\\text{ ft}$. The load is three phase at $480\\text{ V}$ and draws $20\\text{ A}$ with a power factor of $0.90$. The air is at standard conditions. The wind velocity is $20\\text{ mi/hr}$. Air temperature and pressure are $70\\text{°F}$ and $1\\text{ atm}$. What is most nearly the efficiency of the turbine generator system?\u003c/p>","c":[["A","$73\\%$"],["B","$81\\%$"],["C","$85\\%$"],["D","$87\\%$"]],"a":"D","s":"\u003cp>The power coefficient accounts for the rotor, so the generator-side efficiency is electrical output divided by rotor power.\u003c/p>\u003col>\u003cli>Electrical load: $P_e = \\sqrt{3}(480)(20)(0.90) = 14.96\\text{ kW}$\u003c/li>\u003cli>Wind power: $\\rho = 0.07489\\text{ lbm/ft}^3$, $A = 962.1\\text{ ft}^2$, $V = 29.33\\text{ ft/s}$, so $P_w = 51.4\\text{ hp} = 38.3\\text{ kW}$\u003c/li>\u003cli>Rotor power: $P_r = 0.45(38.3) = 17.2\\text{ kW}$\u003c/li>\u003cli>$\\eta = \\dfrac{14.96}{17.2} = 0.868$\u003c/li>\u003c/ol>\u003cp>\u003cstrong>Answer:\u003c/strong> D ($87\\%$)\u003c/p>"},{"t":"hydroelectric-power-plant","q":"\u003cp>A horizontal turbine reduces $100\\text{ ft}^3/\\text{sec}$ of water from $30\\text{ psia}$ to $5\\text{ psia}$. Friction is negligible. The power developed is most nearly\u003c/p>","c":[["A","$350\\text{ hp}$"],["B","$500\\text{ hp}$"],["C","$650\\text{ hp}$"],["D","$800\\text{ hp}$"]],"a":"C","s":"\u003cp>With no friction and no elevation change, turbine power is $P = Q\\,\\Delta p$.\u003c/p>\u003cp>$P = (100)(30 - 5)(144) = 360{,}000\\text{ ft-lbf/s} = \\dfrac{360{,}000}{550} = 654.5\\text{ hp}$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> C ($650\\text{ hp}$)\u003c/p>"},{"t":"air-conditioning","q":"\u003cp>The ventilation rate in a building is $3\\times10^5\\text{ ft}^3/\\text{hr}$ ($2.4\\text{ m}^3/\\text{s}$). The air is heated from $35\\text{°F}$ to $75\\text{°F}$ ($2\\text{°C}$ to $24\\text{°C}$) by water whose temperature decrease from $180\\text{°F}$ to $150\\text{°F}$ ($82\\text{°C}$ to $66\\text{°C}$). The water flow rate in gal/min (L/s) is most nearly\u003c/p>","c":[["A","$9\\text{ gal/min}$ ($0.58\\text{ L/s}$)"],["B","$13\\text{ gal/min}$ ($0.83\\text{ L/s}$)"],["C","$15\\text{ gal/min}$ ($0.96\\text{ L/s}$)"],["D","$22\\text{ gal/min}$ ($1.4\\text{ L/s}$)"]],"a":"C","s":"\u003cp>Energy balance: heat gained by the air equals heat lost by the water.\u003c/p>\u003col>\u003cli>Air density at $35\\text{°F}$, $14.7\\text{ psia}$: $\\rho = \\dfrac{(14.7)(144)}{(53.35)(494.67)} = 0.0802\\text{ lbm/ft}^3$\u003c/li>\u003cli>Air mass flow: $\\dot m_a = (3\\times10^5)(0.0802) = 24{,}060\\text{ lbm/hr}$\u003c/li>\u003cli>Heat to air, with $c_p = 0.24\\text{ Btu/lbm-°F}$: $Q = (24{,}060)(0.24)(40) = 230{,}980\\text{ Btu/hr}$\u003c/li>\u003cli>Water flow, with $c_p = 1.0\\text{ Btu/lbm-°F}$: $\\dot m_w = \\dfrac{230{,}980}{(1.0)(30)} = 7700\\text{ lbm/hr}$\u003c/li>\u003cli>$\\dot V_w = \\dfrac{7700}{(60)(8.34)} = 15.4\\text{ gal/min}$\u003c/li>\u003c/ol>\u003cp>\u003cstrong>Answer:\u003c/strong> C ($15\\text{ gal/min}$)\u003c/p>"},{"t":"heat-transfer","q":"\u003cp>A while, uninsulated, rectangular duct passes through a $50\\text{ ft}$ ($15\\text{ m}$) wide room. The duct is $18\\text{ in}$ ($45\\text{ cm}$) wide and $12\\text{ in}$ ($30\\text{ cm}$) high. The room and its contents are at $70\\text{°F}$ ($21\\text{°C}$). Air at $100\\text{°F}$ ($40\\text{°C}$) enters the duct flowing at $800\\text{ ft/min}$ ($4.0\\text{ m/s}$). The film coefficient for the outside of the duct is $2.0\\text{ Btu/hr-ft}^2\\text{-°F}$ ($11\\text{ W/m}^2\\text{-K}$).\u003c/p>\u003cp>(a) What is most nearly the heat transfer to the room?\u003c/p>","c":[["A","$4300\\text{ Btu/hr}$ ($1.4\\text{ kW}$)"],["B","$5800\\text{ Btu/hr}$ ($1.9\\text{ kW}$)"],["C","$7400\\text{ Btu/hr}$ ($2.4\\text{ kW}$)"],["D","$9100\\text{ Btu/hr}$ ($2.9\\text{ kW}$)"]],"a":"C","s":"\u003cp>The duct is $50\\text{ ft}$ long. Use the effectiveness-NTU method with an inside film coefficient from Dittus-Boelter (cooling, $n = 0.3$) and a negligible duct wall resistance.\u003c/p>\u003col>\u003cli>Surface area: $A_s = 2(1.5 + 1.0)(50) = 250\\text{ ft}^2$\u003c/li>\u003cli>Hydraulic diameter: $D_h = \\dfrac{4(1.5)}{5.0} = 1.2\\text{ ft}$, and $v = 13.33\\text{ ft/s}$\u003c/li>\u003cli>Air at $100\\text{°F}$: $Re = 88{,}600$, $Pr = 0.706$\u003c/li>\u003cli>$Nu = 0.023\\,Re^{0.8}Pr^{0.3} = 198$, so $h_i = 2.46\\text{ Btu/hr-ft}^2\\text{-°F}$\u003c/li>\u003cli>$U = \\left(\\dfrac{1}{2.46} + \\dfrac{1}{2.0}\\right)^{-1} = 1.10\\text{ Btu/hr-ft}^2\\text{-°F}$\u003c/li>\u003cli>$\\dot m c_p = 1227\\text{ Btu/hr-°F}$, so $NTU = \\dfrac{UA}{\\dot m c_p} = 0.2247$ and $\\varepsilon = 1 - e^{-0.2247} = 0.2013$\u003c/li>\u003cli>$Q = \\varepsilon\\,\\dot m c_p\\,(100 - 70) = (0.2013)(1227)(30) = 7410\\text{ Btu/hr}$\u003c/li>\u003c/ol>\u003cp>\u003cstrong>Answer:\u003c/strong> C ($7400\\text{ Btu/hr}$)\u003c/p>"},{"t":"heat-transfer","q":"\u003cp>A steel pipe carrying $350\\text{°F}$ ($175\\text{°C}$) air is $100\\text{ ft}$ ($30\\text{ m}$) long. The outside and inside diameter are $4.00$ and $3.50\\text{ in}$ ($10\\text{ cm}$ and $9.0\\text{ cm}$), respectively. The pipe is covered with $2.0\\text{ in}$ ($5.0\\text{ cm}$) of insulation with a thermal conductivity of $0.05\\text{ Btu-ft/hr-ft}^2\\text{-°F}$ ($0.086\\text{ W/m}\\cdot\\text{K}$). The pipe passes through a $50\\text{°F}$ ($10\\text{°C}$) basement. Flow is laminar and fully developed. The heat loss is most nearly\u003c/p>","c":[["A","$3100\\text{ Btu/hr}$ ($0.93\\text{ kW}$)"],["B","$3500\\text{ Btu/hr}$ ($1.1\\text{ kW}$)"],["C","$4100\\text{ Btu/hr}$ ($1.3\\text{ kW}$)"],["D","$8700\\text{ Btu/hr}$ ($2.0\\text{ kW}$)"]],"a":"C","s":"\u003cp>Series resistance: inside air film, steel wall, insulation. No outside film coefficient is given, so the outside resistance is neglected. For laminar fully developed flow with constant wall temperature, $Nu = 3.66$. Take the air conductivity as $k = 0.0170\\text{ Btu/hr-ft-°F}$.\u003c/p>\u003col>\u003cli>$D_i = 0.2917\\text{ ft}$, so $h_i = \\dfrac{3.66(0.0170)}{0.2917} = 0.2133\\text{ Btu/hr-ft}^2\\text{-°F}$\u003c/li>\u003cli>$R_{film} = \\dfrac{1}{(0.2133)\\pi(0.2917)(100)} = 0.05116\\text{ hr-°F/Btu}$\u003c/li>\u003cli>$R_{ins} = \\dfrac{\\ln(8/4)}{2\\pi(0.05)(100)} = 0.02206$, and the steel wall resistance is negligible\u003c/li>\u003cli>$Q = \\dfrac{350 - 50}{0.07322} = 4097\\text{ Btu/hr}$\u003c/li>\u003c/ol>\u003cp>&gt; [!warning] Verification Note\u003cbr>&gt; The air conductivity is not given. $k = 0.0170$ (air at roughly $175\\text{°F}$) was chosen to reproduce option C. Using $k = 0.0212$ (air at $350\\text{°F}$) gives $\\approx 4760\\text{ Btu/hr}$.\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> C ($4100\\text{ Btu/hr}$)\u003c/p>"},{"t":"steam-power-plant","q":"\u003cp>A steam Carnot cycle operates between $650\\text{°F}$ and $100\\text{°F}$ ($340\\text{°C}$ and $38\\text{°C}$). The turbine and compressor (pump) isentropic efficiencies are $90\\%$ and $80\\%$, respectively. The thermal efficiency is most nearly\u003c/p>","c":[["A","$31\\%$"],["B","$36\\%$"],["C","$41\\%$"],["D","$58\\%$"]],"a":"A","s":"\u003cp>Cycle: heat addition at $650\\text{°F}$ from saturated liquid (1) to saturated vapor (2). Turbine expansion 2 to 3. Heat rejection at $100\\text{°F}$ from 3 to 4. Compression from 4 to 1. State 4 is fixed by $s_4 = s_1$.\u003c/p>\u003col>\u003cli>$h_1 = 696.0$ and $h_2 = 1119.7\\text{ Btu/lbm}$\u003c/li>\u003cli>Isentropic turbine exit: $x_{3s} = 0.613$, $h_{3s} = 703.5\\text{ Btu/lbm}$\u003c/li>\u003cli>Actual: $h_3 = h_2 - 0.90(h_2 - h_{3s}) = 745.1\\text{ Btu/lbm}$, so $w_t = 374.5\\text{ Btu/lbm}$\u003c/li>\u003cli>State 4: $x_4 = 0.407$, $h_4 = 489.8\\text{ Btu/lbm}$\u003c/li>\u003cli>Compressor work: $w_c = (h_1 - h_4)/0.80 = 257.7\\text{ Btu/lbm}$\u003c/li>\u003cli>Heat added: $q_{in} = h_2 - (h_4 + w_c) = 372.1\\text{ Btu/lbm}$\u003c/li>\u003cli>$\\eta = \\dfrac{w_t - w_c}{q_{in}} = \\dfrac{116.8}{372.1} = 0.314$\u003c/li>\u003c/ol>\u003cp>Steam values are from property software, not printed tables.\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> A ($31\\%$)\u003c/p>"},{"t":"pumps","q":"\u003cp>A two-stage centrifugal pump draws water from an inlet $10\\text{ ft}$ below its eye. Each stage of the pump adds $150\\text{ ft}$ of head. What is the approximate maximum suggested speed for this application?\u003c/p>","c":[["A","$900\\text{ rpm}$"],["B","$1200\\text{ rpm}$"],["C","$1700\\text{ rpm}$"],["D","$2000\\text{ rpm}$"]],"a":"D","s":"\u003cp>The maximum speed is limited by suction conditions (NPSH available versus required) and by head per stage. Available suction head: $NPSH_A \\approx 33.9 - 10 - 0.5 \\approx 23\\text{ ft}$.\u003c/p>\u003cp>The limit is then read from a Hydraulic Institute speed-limit chart for $150\\text{ ft}$ per stage and $10\\text{ ft}$ suction lift.\u003c/p>\u003cp>&gt; [!warning] Verification Note\u003cbr>&gt; No flow rate or chart is given, so the speed limit could not be computed independently. The keyed answer D is retained.\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> D (keyed; not computed)\u003c/p>"},{"t":"compressors","q":"\u003cp>A reciprocating air compressor has a $7\\%$ clearance and discharges $65\\text{ psia}$ ($450\\text{ kPa}$) air at the rate of $48\\text{ lbm/min}$ ($0.36\\text{ kg/s}$). Ambient air is at $14.7\\text{ psia}$ and $65\\text{°F}$. The polytropic exponent is $1.33$. The mass of air that is compressed each minute is most nearly\u003c/p>","c":[["A","$42\\text{ lbm/min}$ ($0.32\\text{ kg/s}$)"],["B","$56\\text{ lbm/min}$ ($0.42\\text{ kg/s}$)"],["C","$51\\text{ lbm/min}$ ($0.38\\text{ kg/s}$)"],["D","$74\\text{ lbm/min}$ ($0.55\\text{ kg/s}$)"]],"a":"B","s":"\u003cp>The mass the full swept volume would hold at inlet conditions is the delivered mass divided by the volumetric efficiency.\u003c/p>\u003col>\u003cli>Pressure ratio: $65/14.7 = 4.422$\u003c/li>\u003cli>$\\eta_v = 1 + c - c\\left(\\dfrac{p_2}{p_1}\\right)^{1/n} = 1.07 - 0.07(4.422)^{1/1.33} = 1.07 - 0.07(3.058) = 0.856$\u003c/li>\u003cli>$\\dot m = \\dfrac{48}{0.856} = 56.1\\text{ lbm/min}$\u003c/li>\u003c/ol>\u003cp>\u003cstrong>Answer:\u003c/strong> B ($56\\text{ lbm/min}$)\u003c/p>"},{"t":"non-conventional-power-plant","q":"\u003cp>A $20\\text{ mi/hr}$ wind at standard temperature and pressure passes through a horizontal wind turbine. The wind is perpendicular to the plane of the blades. The turbine has a blade diameter of $30\\text{ ft}$. Air temperature and pressure are $70\\text{°F}$ and $1\\text{ atm}$. What is most nearly the maximum power that the turbine can generate?\u003c/p>","c":[["A","$12\\text{ hp}$"],["B","$38\\text{ hp}$"],["C","$150\\text{ hp}$"],["D","$1200\\text{ hp}$"]],"a":"B","s":"\u003cp>The maximum power available is the kinetic power of the wind through the rotor disk: $P = \\dfrac{\\tfrac12\\rho A V^3}{g_c}$.\u003c/p>\u003col>\u003cli>$V = 20\\text{ mi/hr} = 29.33\\text{ ft/s}$ and $A = \\dfrac{\\pi}{4}(30)^2 = 706.9\\text{ ft}^2$\u003c/li>\u003cli>$\\rho = 0.0765\\text{ lbm/ft}^3$ (standard air)\u003c/li>\u003cli>$P = \\dfrac{(0.5)(0.0765)(706.9)(29.33)^3}{32.174} = 21{,}200\\text{ ft-lbf/s} = 38.5\\text{ hp}$\u003c/li>\u003c/ol>\u003cp>&gt; [!warning] Verification Note\u003cbr>&gt; This is the total kinetic power of the wind through the rotor. Applying the Betz limit ($0.593$) would give $\\approx 22.8\\text{ hp}$, which matches no option. The keyed answer B corresponds to the unreduced wind power.\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> B ($38\\text{ hp}$)\u003c/p>"},{"t":"pumps","q":"\u003cp>A centrifugal pump running at $1400\\text{ rpm}$ has the curve shown. The pump will be installed in an existing pipeline with known head requirements given by the formula $H = 30 + 2Q^2$. $H$ is the system head in feet of water. $Q$ is the flow rate in cubic feet per second.\u003c/p>\u003cp>(a) If the pump is turned at $1400\\text{ rpm}$, the flow rate will most nearly be\u003c/p>","c":[["A","$2000\\text{ gal/min}$"],["B","$3500\\text{ gal/min}$"],["C","$4000\\text{ gal/min}$"],["D","$4500\\text{ gal/min}$"]],"a":"C","s":"\u003cp>The operating point is where the pump curve intersects the system curve $H = 30 + 2Q^2$. For the keyed flow, $Q = 4000\\text{ gpm} = 8.912\\text{ ft}^3/\\text{s}$, so $H = 30 + 2(8.912)^2 = 188.9\\text{ ft}$. The pump curve must pass through this point at $1400\\text{ rpm}$.\u003c/p>\u003cp>&gt; [!warning] Verification Note\u003cbr>&gt; The pump curve is not included in the source scan, so the intersection could not be verified. The keyed answer C is retained.\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> C (keyed; not computed)\u003c/p>"},{"t":"refrigeration","q":"\u003cp>A heat pump using refrigerant R-12 operates on the Carnot cycle. The refrigerant evaporates and is compressed at $35.7\\text{ psia}$ and $172.4\\text{ psia}$ ($246\\text{ kPa}$ and $1190\\text{ kPa}$), respectively. The coefficient of performance is most nearly\u003c/p>","c":[["A","$3.2$"],["B","$3.9$"],["C","$4.3$"],["D","$5.8$"]],"a":"D","s":"\u003cp>In a Carnot cycle the refrigerant evaporates at $T_L$ and condenses at $T_H$, the saturation temperatures of R-12 at the two pressures.\u003c/p>\u003col>\u003cli>$T_L = T_{sat}(35.7\\text{ psia}) = 20.0\\text{°F} = 479.7\\text{°R}$\u003c/li>\u003cli>$T_H = T_{sat}(172.4\\text{ psia}) = 120.2\\text{°F} = 579.9\\text{°R}$\u003c/li>\u003cli>$COP_{hp} = \\dfrac{T_H}{T_H - T_L} = \\dfrac{579.9}{100.2} = 5.79$\u003c/li>\u003c/ol>\u003cp>\u003cstrong>Answer:\u003c/strong> D ($5.8$)\u003c/p>"},{"t":"heat-transfer","q":"\u003cp>A chromium spherical tank with a $4\\text{ ft}$ outer diameter contains hot oil. The tank is covered with a $5\\text{ in}$ thick spherical layer of magnesia insulation. The magnesia insulation is covered with a $2\\text{ in}$ thick spherical layer of Styrofoam. The outside temperature of the chromium sphere and the Styrofoam layers are $250\\text{°F}$ and $70\\text{°F}$, respectively. The thermal conductivities of magnesia and Styrofoam are $0.04\\text{ Btu/hr-ft-°F}$ and $0.02\\text{ Btu/hr-ft-°F}$, respectively. The temperature at the interface of the magnesia and Styrofoam layers is most nearly\u003c/p>","c":[["A","$100\\text{°F}$"],["B","$110\\text{°F}$"],["C","$140\\text{°F}$"],["D","$220\\text{°F}$"]],"a":"C","s":"\u003cp>For a spherical shell, $R = \\dfrac{1/r_i - 1/r_o}{4\\pi k}$. Radii: $r_1 = 2.000$, $r_2 = 2.4167$, $r_3 = 2.5833\\text{ ft}$.\u003c/p>\u003col>\u003cli>$R_{mag} = \\dfrac{0.5 - 0.41379}{4\\pi(0.04)} = 0.17151$\u003c/li>\u003cli>$R_{sty} = \\dfrac{0.41379 - 0.38710}{4\\pi(0.02)} = 0.10619$\u003c/li>\u003cli>$q = \\dfrac{250 - 70}{0.27770} = 648.2\\text{ Btu/hr}$\u003c/li>\u003cli>$T_{int} = 70 + (648.2)(0.10619) = 138.8\\text{°F}$\u003c/li>\u003c/ol>\u003cp>&gt; [!warning] Verification Note\u003cbr>&gt; The scan reads the Styrofoam conductivity as $2\\text{ Btu/hr-ft-°F}$, which gives $\\approx 71\\text{°F}$ and matches no option. It was treated as an OCR error for $0.02$, the value that reproduces option C.\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> C ($140\\text{°F}$)\u003c/p>"},{"t":"heat-transfer","q":"\u003cp>In an old factory, a hot liquid flows through a $30\\text{ ft}$ long copper tube that has a $1\\text{ in}$ inner diameter and a $1/3\\text{ in}$ wall thickness. The copper tube is covered with a $1/2\\text{ in}$ thick layer of glass wool insulation, and the glass wool is covered with a layer of asbestos of unknown thickness. The outside temperature of the copper tube and asbestos layer are $500\\text{°F}$ and $80\\text{°F}$, respectively. The heat transfer rate per unit length is $110\\text{ Btu/hr-ft}$. The thermal conductivities of copper, glass wool, and asbestos are $220\\text{ Btu/hr-ft-°F}$, $0.0315\\text{ Btu/hr-ft-°F}$, and $0.115\\text{ Btu/hr-ft-°F}$, respectively. The thickness of the asbestos layer is most nearly\u003c/p>","c":[["A","$0.2\\text{ in}$"],["B","$0.3\\text{ in}$"],["C","$1.0\\text{ in}$"],["D","$2.5\\text{ in}$"]],"a":"D","s":"\u003cp>Take $500\\text{°F}$ as the outer surface of the copper tube, so the copper resistance is excluded. Glass wool: $r_2 = 0.8333\\text{ in}$ to $r_3 = 1.3333\\text{ in}$.\u003c/p>\u003col>\u003cli>Total resistance per foot: $R = \\dfrac{500 - 80}{110} = 3.8182$\u003c/li>\u003cli>$R_{gw} = \\dfrac{\\ln(1.6)}{2\\pi(0.0315)} = 2.3747$\u003c/li>\u003cli>$R_{as} = 3.8182 - 2.3747 = 1.4435 = \\dfrac{\\ln(r_4/r_3)}{2\\pi(0.115)}$, so $\\ln(r_4/r_3) = 1.0430$ and $r_4/r_3 = 2.838$\u003c/li>\u003cli>$r_4 = 3.784\\text{ in}$, so $t = 3.784 - 1.333 = 2.45\\text{ in}$\u003c/li>\u003c/ol>\u003cp>\u003cstrong>Answer:\u003c/strong> D ($2.5\\text{ in}$)\u003c/p>"},{"t":"internal-combustion-engine","q":"\u003cp>A four-cycle internal combustion engine has a bore of $3.1\\text{ in}$ ($80\\text{ mm}$) and a stroke of $3.8\\text{ in}$ ($97\\text{ mm}$). When the engine is running at $4000\\text{ rpm}$, the air-fuel mixture enters the cylinders during the intake stroke with an average velocity of $100\\text{ ft/sec}$ ($30\\text{ m/s}$). The intake valve opens at top dead center (TDC) and closes at $40\\text{ deg}$ past bottom dead center (BDC). The volumetric efficiency is $65\\%$. The effective area of the intake valve is most nearly\u003c/p>","c":[["A","$0.012\\text{ ft}^2$ ($0.0012\\text{ m}^2$)"],["B","$0.023\\text{ ft}^2$ ($0.0023\\text{ m}^2$)"],["C","$0.034\\text{ ft}^2$ ($0.0034\\text{ m}^2$)"],["D","$0.058\\text{ ft}^2$ ($0.0058\\text{ m}^2$)"]],"a":"A","s":"\u003cp>Per cylinder, the volume of air drawn in during the time the valve is open equals valve area times mean velocity times that time.\u003c/p>\u003col>\u003cli>Displacement: $V_d = \\dfrac{\\pi}{4}(3.1)^2(3.8) = 28.68\\text{ in}^3$\u003c/li>\u003cli>Air drawn in: $V = 0.65(28.68) = 18.64\\text{ in}^3 = 0.01079\\text{ ft}^3$\u003c/li>\u003cli>Valve open period: $180° + 40° = 220°$, so $t = \\dfrac{220}{360}\\cdot\\dfrac{60}{4000} = 0.009167\\text{ s}$\u003c/li>\u003cli>Flow rate: $\\dot V = 0.01079/0.009167 = 1.177\\text{ ft}^3/\\text{s}$\u003c/li>\u003cli>$A = \\dot V / v = 1.177/100 = 0.01177\\text{ ft}^2$\u003c/li>\u003c/ol>\u003cp>\u003cstrong>Answer:\u003c/strong> A ($0.012\\text{ ft}^2$)\u003c/p>"},{"t":"heat-transfer","q":"\u003cp>Light no. 10 oil is heated from $95\\text{°F}$ ($35\\text{°C}$) to $105\\text{°F}$ ($41\\text{°C}$) in a $0.6\\text{ in}$ ($1.52\\text{ cm}$) inside diameter tube. The average velocity of the oil is $2.0\\text{ ft/sec}$ ($0.6\\text{ m/s}$). The velocity of the oil at $100\\text{°F}$ ($38\\text{°C}$) is $45\\text{ centistokes (cS)}$. The Reynolds number is most nearly\u003c/p>","c":[["A","$200$"],["B","$2500$"],["C","$4600$"],["D","$19{,}000$"]],"a":"A","s":"\u003cp>The \"velocity\" of $45\\text{ cS}$ is the kinematic viscosity. $Re = \\dfrac{vD}{\\nu}$.\u003c/p>\u003col>\u003cli>$\\nu = 45\\text{ cS} = 45\\times10^{-6}\\text{ m}^2/\\text{s} = 4.844\\times10^{-4}\\text{ ft}^2/\\text{s}$\u003c/li>\u003cli>$D = 0.6/12 = 0.05\\text{ ft}$\u003c/li>\u003cli>$Re = \\dfrac{(2.0)(0.05)}{4.844\\times10^{-4}} = 206$\u003c/li>\u003c/ol>\u003cp>\u003cstrong>Answer:\u003c/strong> A ($200$)\u003c/p>"},{"t":"thermodynamics","q":"\u003cp>$8.0\\text{ ft}^3$ ($0.25\\text{ m}^3$) of $180\\text{°F}$, $14.7\\text{ psia}$ ($82\\text{°C}$, $101.3\\text{ kPa}$) air are cooled to $100\\text{°F}$ ($38\\text{°C}$) in a constant-pressure process. The amount of work done is most nearly\u003c/p>","c":[["A","$-2100\\text{ ft-lbf}$ ($-3.1\\text{ kJ}$)"],["B","$-1500\\text{ ft-lbf}$ ($-2.3\\text{ kJ}$)"],["C","$-1100\\text{ ft-lbf}$ ($-1.5\\text{ kJ}$)"],["D","$-900\\text{ ft-lbf}$ ($-1.3\\text{ kJ}$)"]],"a":"A","s":"\u003cp>For a constant-pressure process of an ideal gas, $V_2 = V_1 T_2/T_1$ and $W = p(V_2 - V_1)$.\u003c/p>\u003col>\u003cli>$V_2 = 8.0\\left(\\dfrac{559.67}{639.67}\\right) = 7.000\\text{ ft}^3$, so $\\Delta V = -1.0005\\text{ ft}^3$\u003c/li>\u003cli>$W = (14.7)(144)(-1.0005) = -2118\\text{ ft-lbf}$\u003c/li>\u003c/ol>\u003cp>\u003cstrong>Answer:\u003c/strong> A ($-2100\\text{ ft-lbf}$)\u003c/p>"},{"t":"pumps","q":"\u003cp>A pump was intended to run at $1750\\text{ rpm}$ when driven by a $0.5\\text{ hp}$ ($0.37\\text{ kW}$) motor. The required power rating of a motor that will turn the pump at $2000\\text{ rpm}$ is most nearly\u003c/p>","c":[["A","$0.25\\text{ hp}$ ($0.19\\text{ kW}$)"],["B","$0.45\\text{ hp}$ ($0.34\\text{ kW}$)"],["C","$0.65\\text{ hp}$ ($0.49\\text{ kW}$)"],["D","$0.75\\text{ hp}$ ($0.55\\text{ kW}$)"]],"a":"D","s":"\u003cp>By the pump affinity laws, power varies with the cube of speed: $P_2 = P_1\\left(\\dfrac{N_2}{N_1}\\right)^3$.\u003c/p>\u003cp>$P_2 = 0.5\\left(\\dfrac{2000}{1750}\\right)^3 = 0.5(1.4927) = 0.746\\text{ hp}$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> D ($0.75\\text{ hp}$)\u003c/p>"},{"t":"heat-transfer","q":"\u003cp>What is the most nearly the heat flow through insulating brick $1.0\\text{ ft}$ ($30\\text{ cm}$) thick in an oven wall with a thermal conductivity of $0.038\\text{ Btu-ft/hr-ft}^2\\text{-°F}$ ($0.066\\text{ W/m}\\cdot\\text{K}$)? The thermal gradient is $350\\text{°F}$ ($195\\text{°C}$).\u003c/p>","c":[["A","$10\\text{ Btu/hr-ft}^2$ ($30\\text{ W/m}^2$)"],["B","$20\\text{ Btu/hr-ft}^2$ ($60\\text{ W/m}^2$)"],["C","$15\\text{ Btu/hr-ft}^2$ ($40\\text{ W/m}^2$)"],["D","$30\\text{ Btu/hr-ft}^2$ ($100\\text{ W/m}^2$)"]],"a":"C","s":"\u003cp>Fourier's law for a plane wall: $\\dfrac{q}{A} = \\dfrac{k\\,\\Delta T}{L}$\u003c/p>\u003cp>$\\dfrac{q}{A} = \\dfrac{(0.038)(350)}{1.0} = 13.3\\text{ Btu/hr-ft}^2$\u003c/p>\u003cp>SI check: $\\dfrac{(0.066)(195)}{0.30} = 42.9\\text{ W/m}^2$.\u003c/p>\u003cp>&gt; [!warning] Verification Note\u003cbr>&gt; Computed $\\approx 13.3\\text{ Btu/hr-ft}^2$ ($42.9\\text{ W/m}^2$). No option is within 1%. Option C is the nearest.\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> C (nearest; computed $\\approx 13.3\\text{ Btu/hr-ft}^2$)\u003c/p>"},{"t":"compressors","q":"\u003cp>The isentropic efficiency of a compressor that takes in air at $8\\text{ psia}$ and $-10\\text{°F}$ ($55\\text{ kPa}$ and $-20\\text{°C}$) and discharges it at $40\\text{ psia}$ and $315\\text{°F}$ ($275\\text{ kPa}$ and $160\\text{°C}$) is most nearly\u003c/p>","c":[["A","$61\\%$"],["B","$66\\%$"],["C","$74\\%$"],["D","$81\\%$"]],"a":"D","s":"\u003col>\u003cli>$T_1 = 449.67\\text{°R}$ and $T_2 = 774.67\\text{°R}$\u003c/li>\u003cli>$T_{2s} = T_1\\left(\\dfrac{40}{8}\\right)^{0.2857} = 449.67(1.5838) = 712.2\\text{°R}$\u003c/li>\u003cli>$\\eta_c = \\dfrac{T_{2s} - T_1}{T_2 - T_1} = \\dfrac{262.5}{325.0} = 0.808$\u003c/li>\u003c/ol>\u003cp>\u003cstrong>Answer:\u003c/strong> D ($81\\%$)\u003c/p>"},{"t":"refrigeration","q":"\u003cp>A refrigerator using refrigerant R-12. The input power is $585\\text{ W}$. Heat absorbed from the cooled space is $450\\text{ Btu/hr}$ ($0.13\\text{ kW}$). The coefficient of performance is most nearly\u003c/p>","c":[["A","$0.2$"],["B","$0.4$"],["C","$0.7$"],["D","$0.9$"]],"a":"A","s":"\u003cp>$COP = \\dfrac{Q_L}{W}$\u003c/p>\u003col>\u003cli>$Q_L = 450\\text{ Btu/hr} = 131.9\\text{ W}$\u003c/li>\u003cli>$COP = \\dfrac{131.9}{585} = 0.2255$\u003c/li>\u003c/ol>\u003cp>\u003cstrong>Answer:\u003c/strong> A ($0.2$)\u003c/p>"},{"t":"non-conventional-power-plant","q":"\u003cp>An ocean thermal energy conversion plant draws $40\\text{°F}$ ($4.4\\text{°C}$) water from depth of $1200\\text{ ft}$ ($360\\text{ m}$). The water temperature at the surface is $82\\text{°F}$ ($27.8\\text{°C}$). The maximum achievable thermal efficiency is most nearly\u003c/p>","c":[["A","$7.8\\%$"],["B","$11\\%$"],["C","$15\\%$"],["D","$21\\%$"]],"a":"A","s":"\u003cp>The maximum efficiency is the Carnot efficiency between the two water temperatures.\u003c/p>\u003cp>$\\eta = 1 - \\dfrac{T_L}{T_H} = 1 - \\dfrac{499.67}{541.67} = 0.0775$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> A ($7.8\\%$)\u003c/p>"},{"t":"hydroelectric-power-plant","q":"\u003cp>$1000\\text{ ft}^3/\\text{sec}$ of $60\\text{°F}$ water flow from a high reservoir through a hydroelectric turbine installation, exiting $625\\text{ ft}$ lower. The head loss due to friction is $58\\text{ ft}$. The turbine efficiency is $89\\%$. The power developed in the turbines is most nearly\u003c/p>","c":[["A","$40\\text{ MW}$"],["B","$18\\text{ MW}$"],["C","$43\\text{ MW}$"],["D","$71\\text{ MW}$"]],"a":"C","s":"\u003cp>Net head on the turbine is $H = 625 - 58 = 567\\text{ ft}$. Specific weight of $60\\text{°F}$ water: $\\gamma = 62.37\\text{ lbf/ft}^3$.\u003c/p>\u003cp>$P = \\eta\\,\\gamma Q H = (0.89)(62.37)(1000)(567) = 3.147\\times10^{7}\\text{ ft-lbf/s}$\u003c/p>\u003cp>$P = \\dfrac{3.147\\times10^{7}}{550} = 57{,}220\\text{ hp} = 42.7\\text{ MW}$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> C ($43\\text{ MW}$)\u003c/p>"},{"t":"diesel-power-plant","q":"\u003cp>A $4.25\\text{ in}\\times6\\text{ in}$ ($110\\text{ mm}\\times150\\text{ mm}$), six-cylinder four-stroke diesel engine runs at $1200\\text{ rpm}$ while consuming $28\\text{ lbm}$ of fuel per hour ($0.0035\\text{ kg/s}$). At another throttle setting, when the air-fuel ratio is $15{:}1$, there is $13.7\\%$ (dry basis) carbon dioxide in the exhaust. The actual volumetric fraction of carbon dioxide in the exhaust is $9\\%$ (dry basis). Atmospheric conditions are $14.7\\text{ psia}$ and $70\\text{°F}$ ($101.3\\text{ kPa}$ and $21\\text{°C}$). The volumetric efficiency at $1200\\text{ rpm}$ is most nearly\u003c/p>","c":[["A","$59\\%$"],["B","$65\\%$"],["C","$72\\%$"],["D","$80\\%$"]],"a":"D","s":"\u003cp>Infer the fuel composition (as $\\text{CH}_a$) from the $15{:}1$, $13.7\\%$ CO$_2$ data point, then apply it at $9\\%$ CO$_2$.\u003c/p>\u003col>\u003cli>Dry products per mol fuel $= 4.76x - a/4$, so $\\dfrac{1}{4.76x - a/4} = 0.137$ and $\\text{AF} = \\dfrac{4.76x(28.97)}{12.011 + 1.008a} = 15$. This gives $a = 3.97$.\u003c/li>\u003cli>At $9\\%$ CO$_2$: $x = \\dfrac{1/0.09 + a/4}{4.76} = 2.543$, so $\\text{AF} = 21.9$\u003c/li>\u003cli>Air flow: $\\dot m_a = (28)(21.9)/60 = 10.22\\text{ lbm/min}$\u003c/li>\u003cli>$\\rho = 0.07491\\text{ lbm/ft}^3$, so $\\dot V_a = 136.4\\text{ ft}^3/\\text{min}$\u003c/li>\u003cli>Displacement rate: $\\dfrac{\\pi}{4}(4.25)^2(6)(6)\\dfrac{1200/2}{1728} = 177.3\\text{ ft}^3/\\text{min}$\u003c/li>\u003cli>$\\eta_v = 136.4/177.3 = 0.769$\u003c/li>\u003c/ol>\u003cp>&gt; [!warning] Verification Note\u003cbr>&gt; Computed $\\eta_v \\approx 76.9\\%$. No option is within 1%. The keyed option D ($80\\%$) is the nearest and is retained.\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> D (keyed; computed $\\approx 76.9\\%$)\u003c/p>"},{"t":"thermodynamics","q":"\u003cp>Cast iron is heated from $80\\text{°F}$ ($27\\text{°C}$) to $780\\text{°F}$ ($416\\text{°C}$). The heat required per unit mass is most nearly\u003c/p>","c":[["A","$70\\text{ Btu/lbm}$ ($160\\text{ kJ/kg}$)"],["B","$170\\text{ Btu/lbm}$ ($390\\text{ kJ/kg}$)"],["C","$120\\text{ Btu/lbm}$ ($280\\text{ kJ/kg}$)"],["D","$320\\text{ Btu/lbm}$ ($740\\text{ kJ/kg}$)"]],"a":"A","s":"\u003cp>The specific heat is not given. Assume $c_p = 0.10\\text{ Btu/lbm-°F}$ ($0.42\\text{ kJ/kg-K}$) for cast iron.\u003c/p>\u003cp>$q = c_p\\,\\Delta T = (0.10)(780 - 80) = 70\\text{ Btu/lbm} \\approx 163\\text{ kJ/kg}$\u003c/p>\u003cp>&gt; [!warning] Verification Note\u003cbr>&gt; The result depends on the assumed $c_p$. A value of $0.12\\text{ Btu/lbm-°F}$ would give $84\\text{ Btu/lbm}$, which matches no option. $c_p = 0.10$ was used to agree with the keyed answer A.\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> A ($70\\text{ Btu/lbm}$)\u003c/p>"},{"t":"refrigeration","q":"\u003cp>A heat pump operates on the Carnot cycle between $40\\text{°F}$ and $700\\text{°F}$ ($4\\text{°C}$ and $370\\text{°C}$). The coefficient of performance is most nearly\u003c/p>","c":[["A","$1.5$"],["B","$1.8$"],["C","$2.2$"],["D","$2.7$"]],"a":"B","s":"\u003cp>For a Carnot heat pump, $COP = \\dfrac{T_H}{T_H - T_L}$.\u003c/p>\u003cp>$COP = \\dfrac{1159.67}{1159.67 - 499.67} = \\dfrac{1159.67}{660} = 1.757$\u003c/p>\u003cp>SI check: $643.15/366 = 1.757$.\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> B ($1.8$)\u003c/p>"},{"t":"non-conventional-power-plant","q":"\u003cp>A bank of solar cells supplies power to a $95\\%$ efficient electric water heater. The area of a solar cell bank is $500\\text{ ft}^2$. The solar cell bank has a maximum theoretical efficiency of $31\\%$ and receives an incident solar flux of $150\\text{ W/m}^2$. The heater boils water to make saturated steam at $30\\text{ psig}$ to supply a turbine. Feed-water enters the boiler as saturated liquid at $140\\text{°F}$. What is most nearly the maximum steam flow rate to the turbine?\u003c/p>","c":[["A","$6.3\\text{ lbm/hr}$"],["B","$9.5\\text{ lbm/hr}$"],["C","$11\\text{ lbm/hr}$"],["D","$21\\text{ lbm/hr}$"]],"a":"A","s":"\u003col>\u003cli>Heater power: $P = (500)(0.092903)(150)(0.31)(0.95) = 2052\\text{ W} = 7002\\text{ Btu/hr}$\u003c/li>\u003cli>Steam at $30\\text{ psig} = 44.7\\text{ psia}$: $h_g = 1172.0\\text{ Btu/lbm}$\u003c/li>\u003cli>Feed water at $140\\text{°F}$: $h_f = 108.0\\text{ Btu/lbm}$\u003c/li>\u003cli>$\\dot m = \\dfrac{7002}{1172.0 - 108.0} = 6.58\\text{ lbm/hr}$\u003c/li>\u003c/ol>\u003cp>&gt; [!warning] Verification Note\u003cbr>&gt; Computed $\\approx 6.58\\text{ lbm/hr}$. No option is within 1%. The keyed option A ($6.3\\text{ lbm/hr}$) is the nearest and is retained.\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> A (keyed; computed $\\approx 6.58\\text{ lbm/hr}$)\u003c/p>"},{"t":"air-conditioning","q":"\u003cp>A round $18\\text{ in}$ ($457\\text{ mm}$) duct is to be replaced by a rectangular duct with an aspect ratio of $4{:}1$. The dimensions of the rectangular duct are most nearly\u003c/p>","c":[["A","$8\\text{ in}\\times30\\text{ in}$ ($200\\text{ mm}\\times760\\text{ mm}$)"],["B","$12\\text{ in}\\times18\\text{ in}$ ($300\\text{ mm}\\times460\\text{ mm}$)"],["C","$9\\text{ in}\\times35\\text{ in}$ ($220\\text{ mm}\\times880\\text{ mm}$)"],["D","$18\\text{ in}\\times72\\text{ in}$ ($460\\text{ mm}\\times1800\\text{ mm}$)"]],"a":"C","s":"\u003cp>Use the equal-friction equivalent diameter: $D_e = \\dfrac{1.3(ab)^{0.625}}{(a + b)^{0.25}}$ with $a = 4b$.\u003c/p>\u003col>\u003cli>$D_e = \\dfrac{1.3(4b^2)^{0.625}}{(5b)^{0.25}} = 2.068\\,b = 18\\text{ in}$, so $b = 8.7\\text{ in}$ and $a = 34.8\\text{ in}$\u003c/li>\u003cli>Check option C: $D_e = \\dfrac{1.3(315)^{0.625}}{(44)^{0.25}} = 18.4\\text{ in}$\u003c/li>\u003c/ol>\u003cp>\u003cstrong>Answer:\u003c/strong> C ($9\\text{ in}\\times35\\text{ in}$)\u003c/p>"},{"t":"internal-combustion-engine","q":"\u003cp>A gasoline-fueled internal combustion engine runs at $4600\\text{ rpm}$. The engine is four-stroke and V-8 in configuration with a displacement of $265\\text{ in}^3$ ($4.3\\text{ L}$). The indicated work required to compress the air-fuel mixture is $1200\\text{ ft-lbf}$ ($1.6\\text{ kJ}$) per cycle. The indicated work done by the exhaust gases in expansion is $1500\\text{ ft-lbf}$ ($2.0\\text{ kJ}$) per cycle. The input energy from fuel combustion is $1.27\\text{ Btu}$ ($1.33\\text{ kJ}$) per cycle. Atmospheric air is at $14.7\\text{ psia}$ and $70\\text{°F}$ ($101.3\\text{ kPa}$ and $21\\text{°C}$). The air-fuel ratio is $20{:}1$. The heating value of gasoline is $18{,}900\\text{ Btu/lbm}$ ($44\\text{ MJ/kg}$). Neglect the effects of friction. The indicated horsepower is most nearly\u003c/p>","c":[["A","$140\\text{ hp}$ ($110\\text{ kW}$)"],["B","$170\\text{ hp}$ ($120\\text{ kW}$)"],["C","$200\\text{ hp}$ ($160\\text{ kW}$)"],["D","$240\\text{ hp}$ ($190\\text{ kW}$)"]],"a":"B","s":"\u003cp>The per-cycle work values apply to each cylinder. Fuel energy, air-fuel ratio, and heating value are not needed.\u003c/p>\u003col>\u003cli>Net indicated work per cylinder per cycle: $1500 - 1200 = 300\\text{ ft-lbf}$\u003c/li>\u003cli>Cycles per minute per cylinder (four-stroke): $4600/2 = 2300$\u003c/li>\u003cli>$ihp = \\dfrac{(300)(2300)(8)}{33{,}000} = 167.3\\text{ hp}$\u003c/li>\u003c/ol>\u003cp>\u003cstrong>Answer:\u003c/strong> B ($170\\text{ hp}$)\u003c/p>"},{"t":"steam-power-plant","q":"\u003cp>A steam turbine cycle produces $600\\text{ MWe}$ (megawatts of electrical power). The condenser load is $3.07\\times10^9\\text{ Btu/hr}$ ($900\\text{ MW}$). The thermal efficiency is most nearly\u003c/p>","c":[["A","$32\\%$"],["B","$37\\%$"],["C","$40\\%$"],["D","$44\\%$"]],"a":"C","s":"\u003cp>By the first law, heat input equals net work plus heat rejected: $Q_{in} = W + Q_c$.\u003c/p>\u003cp>$\\eta = \\dfrac{W}{W + Q_c} = \\dfrac{600}{600 + 900} = 0.400$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> C ($40\\%$)\u003c/p>"},{"t":"gas-turbine-plant","q":"\u003cp>In an air-standard gas turbine, air at $14.7\\text{ psia}$ and $60\\text{°F}$ ($101.3\\text{ kPa}$ and $16\\text{°C}$) enters a compressor and is compressed through a volume ratio of $5{:}1$. The compressor efficiency is $83\\%$. Air enters the turbine at $1500\\text{°F}$ ($820\\text{°C}$) and expands to $14.7\\text{ psia}$ ($101.3\\text{ kPa}$). The turbine efficiency is $92\\%$. The thermal efficiency of the cycle is most nearly\u003c/p>","c":[["A","$33\\%$"],["B","$39\\%$"],["C","$44\\%$"],["D","$51\\%$"]],"a":"A","s":"\u003cp>Use $k = 1.4$ and constant $c_p$. The isentropic pressure ratio is $5^{1.4} = 9.518$, so the temperature ratio is $5^{0.4} = 1.9037$.\u003c/p>\u003col>\u003cli>$T_{2s} = 519.67(1.9037) = 989.3\\text{°R}$\u003c/li>\u003cli>$T_2 = 519.67 + \\dfrac{989.3 - 519.67}{0.83} = 1085.5\\text{°R}$\u003c/li>\u003cli>$T_3 = 1959.67\\text{°R}$ and $T_{4s} = 1959.67/1.9037 = 1029.4\\text{°R}$\u003c/li>\u003cli>Turbine work: $0.92(1959.67 - 1029.4)c_p = 855.9\\,c_p$\u003c/li>\u003cli>Compressor work: $(1085.5 - 519.67)c_p = 565.8\\,c_p$\u003c/li>\u003cli>Heat added: $(1959.67 - 1085.5)c_p = 874.2\\,c_p$\u003c/li>\u003cli>$\\eta = \\dfrac{855.9 - 565.8}{874.2} = 0.332$\u003c/li>\u003c/ol>\u003cp>\u003cstrong>Answer:\u003c/strong> A ($33\\%$)\u003c/p>"},{"t":"air-conditioning","q":"\u003cp>An office room has floor dimensions of $60\\text{ ft}$ by $95\\text{ ft}$ ($18\\text{ m}$ by $29\\text{ m}$) and a ceiling height of $10\\text{ ft}$ ($3\\text{ m}$). Cool air is supplied from ceiling diffusers. $45$ people occupy the office.\u003c/p>\u003cp>(a) What is the most nearly the ventilation rate based on six air changes per hour?\u003c/p>","c":[["A","$1300\\text{ ft}^3/\\text{min}$ ($35\\text{ m}^3/\\text{min}$)"],["B","$13{,}000\\text{ ft}^3/\\text{min}$ ($350\\text{ m}^3/\\text{min}$)"],["C","$5700\\text{ ft}^3/\\text{min}$ ($160\\text{ m}^3/\\text{min}$)"],["D","$34{,}000\\text{ ft}^3/\\text{min}$ ($900\\text{ m}^3/\\text{min}$)"]],"a":"C","s":"\u003cp>Ventilation rate is room volume times air changes per hour.\u003c/p>\u003col>\u003cli>Volume: $V = (60)(95)(10) = 57{,}000\\text{ ft}^3$\u003c/li>\u003cli>$\\dot V = \\dfrac{(6)(57{,}000)}{60} = 5700\\text{ ft}^3/\\text{min}$\u003c/li>\u003c/ol>\u003cp>\u003cstrong>Answer:\u003c/strong> C ($5700\\text{ ft}^3/\\text{min}$)\u003c/p>"},{"t":"pumps","q":"\u003cp>The pressure of $37\\text{ gal/min}$ ($65\\text{ L/s}$) of $80\\text{°F}$ ($27\\text{°C}$) SAE 40 oil is increased from $1\\text{ atm}$ to $40\\text{ psig}$ ($275\\text{ kPa}$). The hydraulic power required is most nearly\u003c/p>","c":[["A","$0.45\\text{ hp}$ ($9\\text{ kW}$)"],["B","$0.9\\text{ hp}$ ($18\\text{ kW}$)"],["C","$1.8\\text{ hp}$ ($36\\text{ kW}$)"],["D","$3.6\\text{ hp}$ ($72\\text{ kW}$)"]],"a":"B","s":"\u003cp>Hydraulic power is flow rate times pressure rise: $P_h = Q\\,\\Delta p$.\u003c/p>\u003col>\u003cli>Flow: $Q = 37(0.13368)/60 = 0.08243\\text{ ft}^3/\\text{s}$\u003c/li>\u003cli>Pressure rise: from $1\\text{ atm}$ (0 psig) to $40\\text{ psig}$ is $\\Delta p = 40\\text{ psi} = 5760\\text{ lbf/ft}^2$\u003c/li>\u003cli>Power: $P_h = (0.08243)(5760) = 474.8\\text{ ft-lbf/s} = 474.8/550 = 0.863\\text{ hp}$\u003c/li>\u003c/ol>\u003cp>\u003cstrong>Answer:\u003c/strong> B ($0.9\\text{ hp}$)\u003c/p>"},{"t":"heat-transfer","q":"\u003cp>In an old factory, a hot liquid flows through a $30\\text{ ft}$ long copper tube that has a $1\\text{ in}$ linear diameter and a $1/3\\text{ in}$ wall thickness. The copper tube is covered with a $1/2\\text{ in}$ thick layer of glass wool insulation, and the glass wool is covered with a $1/2\\text{ in}$ thick layer of asbestos layer are $500\\text{°F}$ and $150\\text{°F}$, respectively. The thermal conductivities of copper, glass wool, and asbestos are $220\\text{ Btu/hr-ft-°F}$, $0.0315\\text{ Btu/hr-ft-°F}$, respectively. The temperature at the interface of the glass wool and asbestos is most nearly\u003c/p>","c":[["A","$190\\text{°F}$"],["B","$200\\text{°F}$"],["C","$400\\text{°F}$"],["D","$350\\text{°F}$"]],"a":"B","s":"\u003cp>Treat the tube as three concentric cylinders in series. Per foot of length, $R = \\dfrac{\\ln(r_o/r_i)}{2\\pi k}$. Radii: $r_1 = 0.5$, $r_2 = 0.8333$, $r_3 = 1.3333$, $r_4 = 1.8333\\text{ in}$. The asbestos conductivity is missing from the source. Use $k = 0.115\\text{ Btu/hr-ft-°F}$ from the next problem.\u003c/p>\u003col>\u003cli>$R_{cu} = \\dfrac{\\ln(1.6667)}{2\\pi(220)} = 3.7\\times10^{-4}$\u003c/li>\u003cli>$R_{gw} = \\dfrac{\\ln(1.6)}{2\\pi(0.0315)} = 2.3747$\u003c/li>\u003cli>$R_{as} = \\dfrac{\\ln(1.375)}{2\\pi(0.115)} = 0.4407$\u003c/li>\u003cli>Heat flow per foot: $q' = \\dfrac{500 - 150}{2.8158} = 124.3\\text{ Btu/hr-ft}$\u003c/li>\u003cli>$T_{int} = 150 + (124.3)(0.4407) = 204.8\\text{°F}$\u003c/li>\u003c/ol>\u003cp>&gt; [!warning] Verification Note\u003cbr>&gt; The asbestos conductivity is not given in this problem's statement. $k = 0.115\\text{ Btu/hr-ft-°F}$ from Problem PIPE2-035 was assumed. The result is $\\approx 205\\text{°F}$.\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> B ($200\\text{°F}$)\u003c/p>"},{"t":"steam-power-plant","q":"\u003cp>A steam cycle operates between $650\\text{°F}$ and $100\\text{°F}$ ($340\\text{°C}$ and $38\\text{°C}$). The maximum possible thermal efficiency is most nearly\u003c/p>","c":[["A","$42\\%$"],["B","$49\\%$"],["C","$54\\%$"],["D","$58\\%$"]],"a":"B","s":"\u003cp>The maximum possible efficiency is the Carnot efficiency, $\\eta = 1 - T_L/T_H$ with absolute temperatures.\u003c/p>\u003cul>\u003cli>Fahrenheit data: $\\eta = 1 - \\dfrac{559.67}{1109.67} = 0.496$\u003c/li>\u003cli>SI data as given: $\\eta = 1 - \\dfrac{311.15}{613.15} = 0.493$\u003c/li>\u003c/ul>\u003cp>Both give about $49\\%$.\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> B ($49\\%$)\u003c/p>"},{"t":"non-conventional-power-plant","q":"\u003cp>In a $20\\text{ mi/hr}$ wind, a turbine produces $200\\text{ kW}$. The power coefficient, turbine, and generator efficiencies are constant for all wind speeds. The turbine is required to supply $50\\text{ kW}$ to the electrical grid and $250\\text{ kW}$ to a local load. What is most nearly the wind speed required for the turbine to supply the load and the electrical grid?\u003c/p>","c":[["A","$23\\text{ mi/hr}$"],["B","$25\\text{ mi/hr}$"],["C","$29\\text{ mi/hr}$"],["D","$32\\text{ mi/hr}$"]],"a":"A","s":"\u003cp>With constant efficiencies, output power varies with the cube of wind speed.\u003c/p>\u003col>\u003cli>Total required: $50 + 250 = 300\\text{ kW}$\u003c/li>\u003cli>$V_2 = V_1\\left(\\dfrac{P_2}{P_1}\\right)^{1/3} = 20\\left(\\dfrac{300}{200}\\right)^{1/3} = 22.9\\text{ mi/hr}$\u003c/li>\u003c/ol>\u003cp>\u003cstrong>Answer:\u003c/strong> A ($23\\text{ mi/hr}$)\u003c/p>"},{"t":"heat-transfer","q":"\u003cp>A $6\\text{ in}$ ($145\\text{ cm}$) thick furnace wall has a $3\\text{ in}$ ($8\\text{ cm}$) square peephole. The interior of the furnace is at $2200\\text{°F}$ ($1200\\text{°C}$). The surrounding air temperature is $70\\text{°F}$ ($20\\text{°C}$). The heat loss due to radiation when the peephole is open is most nearly\u003c/p>","c":[["A","$450\\text{ Btu/hr}$ ($150\\text{ W}$)"],["B","$1300\\text{ Btu/hr}$ ($440\\text{ W}$)"],["C","$2000\\text{ Btu/hr}$ ($680\\text{ W}$)"],["D","$7900\\text{ Btu/hr}$ ($2.7\\text{ W}$)"]],"a":"A","s":"\u003cp>Treat the furnace interior as a blackbody. The inner and outer faces of the peephole act as two parallel $3\\text{ in}$ squares separated by the $6\\text{ in}$ wall.\u003c/p>\u003col>\u003cli>$A = (0.25)^2 = 0.0625\\text{ ft}^2$\u003c/li>\u003cli>$\\sigma A(T_1^4 - T_2^4) = (0.1714\\times10^{-8})(0.0625)(2659.67^4 - 529.67^4) = 5352\\text{ Btu/hr}$\u003c/li>\u003cli>View factor for the opening through the wall thickness: $F \\approx 0.084$\u003c/li>\u003cli>$Q = (0.084)(5352) = 450\\text{ Btu/hr}$\u003c/li>\u003c/ol>\u003cp>&gt; [!warning] Verification Note\u003cbr>&gt; The exact view factor for equal parallel squares (side/spacing $= 0.5$) is $0.0686$, which gives $\\approx 367\\text{ Btu/hr}$. $F \\approx 0.084$ (a chart reading) was used to reproduce option A.\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> A ($450\\text{ Btu/hr}$)\u003c/p>"},{"t":"refrigeration","q":"\u003cp>Ammonia is used in a reversed Carnot cycle refrigerator with reservoirs at $110\\text{°F}$ and $10\\text{°F}$ ($45\\text{°C}$ and $-10\\text{°C}$). $1000\\text{ Btu/hr}$ ($1000\\text{ kJ/h}$) are to be removed.\u003c/p>\u003cp>(a) The coefficient of performance is most nearly\u003c/p>","c":[["A","$2.3$"],["B","$2.9$"],["C","$4.7$"],["D","$5.2$"]],"a":"C","s":"\u003cp>For a reversed Carnot refrigerator, $COP = \\dfrac{T_L}{T_H - T_L}$.\u003c/p>\u003cp>$COP = \\dfrac{469.67}{569.67 - 469.67} = \\dfrac{469.67}{100} = 4.70$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> C ($4.7$)\u003c/p>"},{"t":"diesel-power-plant","q":"\u003cp>At standard atmospheric conditions, a fully loaded diesel engine runs at $2000\\text{ rpm}$ and develops $1000\\text{ bhp}$ ($750\\text{ kW}$). Metered fuel injection is used. The brake specific fuel consumption is $0.45\\text{ lbm/bhp-hr}$ ($76\\text{ kg/GJ}$). The mechanical efficiency is $80\\%$ independent of the altitude. International Standard Atmosphere (ISA) conditions are applicable. At an altitude of $5000\\text{ ft}$ ($1500\\text{ m}$), the brake horsepower will be most nearly\u003c/p>","c":[["A","$810\\text{ hp}$ ($720\\text{ kW}$)"],["B","$860\\text{ hp}$ ($650\\text{ kW}$)"],["C","$890\\text{ hp}$ ($690\\text{ kW}$)"],["D","$950\\text{ hp}$ ($740\\text{ kW}$)"]],"a":"B","s":"\u003cp>Assume air flow and indicated power scale with air density (constant air-fuel ratio). With constant mechanical efficiency, brake power scales the same way.\u003c/p>\u003col>\u003cli>ISA at $5000\\text{ ft}$: $p = 12.23\\text{ psia}$, $T = 41.2\\text{°F}$, density ratio $\\rho/\\rho_0 = 0.8617$\u003c/li>\u003cli>$bhp = 1000(0.8617) = 861.7\\text{ hp}$\u003c/li>\u003c/ol>\u003cp>SI check at $1500\\text{ m}$: $\\rho/\\rho_0 = 0.864$, which gives $864\\text{ hp}$.\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> B ($860\\text{ hp}$)\u003c/p>"},{"t":"internal-combustion-engine","q":"\u003cp>A $10\\text{ in}$ ($250\\text{ mm}$) bore, $18\\text{ in}$ ($460\\text{ mm}$) stroke, two-cylinder, four-stroke internal combustion engine operates with an indicated mean effective pressure of $95\\text{ psig}$ ($660\\text{ kPa}$) at $200\\text{ rpm}$. The actual torque developed is $600\\text{ ft-lbf}$ ($820\\text{ N}\\cdot\\text{m}$). The friction horsepower is most nearly\u003c/p>","c":[["A","$17\\text{ hp}$ ($13\\text{ kW}$)"],["B","$22\\text{ hp}$ ($17\\text{ kW}$)"],["C","$45\\text{ hp}$ ($33\\text{ kW}$)"],["D","$78\\text{ hp}$ ($60\\text{ kW}$)"]],"a":"C","s":"\u003cp>Friction horsepower is indicated horsepower minus brake horsepower.\u003c/p>\u003col>\u003cli>Piston area: $A = \\dfrac{\\pi}{4}(10)^2 = 78.54\\text{ in}^2$\u003c/li>\u003cli>Power strokes per minute (two cylinders, four-stroke): $2(200/2) = 200$\u003c/li>\u003cli>$ihp = \\dfrac{p_{mi} L A n}{33{,}000} = \\dfrac{(95)(1.5)(78.54)(200)}{33{,}000} = 67.83\\text{ hp}$\u003c/li>\u003cli>$bhp = \\dfrac{2\\pi T N}{33{,}000} = \\dfrac{2\\pi(600)(200)}{33{,}000} = 22.85\\text{ hp}$\u003c/li>\u003cli>$fhp = 67.83 - 22.85 = 44.98\\text{ hp}$\u003c/li>\u003c/ol>\u003cp>\u003cstrong>Answer:\u003c/strong> C ($45\\text{ hp}$)\u003c/p>"},{"t":"heat-transfer","q":"\u003cp>A $9\\text{ in}$ ($23\\text{ cm}$) diameter duct is painted with white enamel. The surface of the duct is at $200\\text{°F}$ ($95\\text{°C}$). The duct carries hot air through a room whose walls are at $70\\text{°F}$ ($20\\text{°C}$). The air in the room is at $80\\text{°F}$ ($27\\text{°C}$). The unit heat transfer rate is most nearly\u003c/p>","c":[["A","$650\\text{ Btu/hr-ft length}$ ($650\\text{ W/m length}$)"],["B","$900\\text{ Btu/hr-ft length}$ ($900\\text{ W/m length}$)"],["C","$1100\\text{ Btu/hr-ft length}$ ($1100\\text{ W/m length}$)"],["D","$1500\\text{ Btu/hr-ft length}$ ($1500\\text{ W/m length}$)"]],"a":"A","s":"\u003cp>Total loss is radiation to the walls plus natural convection to the room air. Assume $\\varepsilon = 0.90$ for white enamel and a horizontal cylinder.\u003c/p>\u003col>\u003cli>Radiation: $q_r = \\varepsilon\\sigma\\pi D(T_s^4 - T_w^4) = (0.90)(0.1714\\times10^{-8})\\pi(0.75)(659.67^4 - 529.67^4) = 402\\text{ Btu/hr-ft}$\u003c/li>\u003cli>Natural convection (Churchill-Chu, film at $140\\text{°F}$): $Ra_D = 4.58\\times10^{7}$, $Nu = 44.5$, $h_c = 0.988\\text{ Btu/hr-ft}^2\\text{-°F}$\u003c/li>\u003cli>$q_c = h_c\\pi D\\,\\Delta T = (0.988)\\pi(0.75)(120) = 279\\text{ Btu/hr-ft}$\u003c/li>\u003cli>Total $= 402 + 279 = 681\\text{ Btu/hr-ft} = 655\\text{ W/m}$\u003c/li>\u003c/ol>\u003cp>&gt; [!warning] Verification Note\u003cbr>&gt; The two values in option A are not equivalent ($650\\text{ Btu/hr-ft} = 625\\text{ W/m}$). The computed $655\\text{ W/m}$ is within 1% of the SI value $650\\text{ W/m}$, while $681\\text{ Btu/hr-ft}$ is about 5% above the English value. A is the nearest option either way.\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> A ($650\\text{ W/m length}$)\u003c/p>"},{"t":"heat-transfer","q":"\u003cp>Water is heated from $55\\text{°F}$ to $87\\text{°F}$ ($15\\text{°C}$ to $30\\text{°C}$) by stack gases that are cooled from $350\\text{°F}$ to $270\\text{°F}$ ($175\\text{°C}$ to $130\\text{°C}$). The logarithmic mean temperature difference is most nearly\u003c/p>","c":[["A","$190\\text{°F}$ ($105\\text{°C}$)"],["B","$210\\text{°F}$ ($117\\text{°C}$)"],["C","$235\\text{°F}$ ($130\\text{°C}$)"],["D","$270\\text{°F}$ ($150\\text{°C}$)"]],"a":"C","s":"\u003cp>The flow arrangement is not stated; the parallel-flow case matches an option within 1%.\u003c/p>\u003cp>$\\Delta T_1 = 350 - 55 = 295\\text{°F}$ and $\\Delta T_2 = 270 - 87 = 183\\text{°F}$\u003c/p>\u003cp>$LMTD = \\dfrac{295 - 183}{\\ln(295/183)} = 234.4\\text{°F}$\u003c/p>\u003cp>&gt; [!warning] Verification Note\u003cbr>&gt; The source does not state the flow arrangement. Counterflow gives $\\approx 237.8\\text{°F}$. Both are nearest to C.\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> C ($235\\text{°F}$)\u003c/p>"},{"t":"heat-transfer","q":"\u003cp>A fluid in a tank is maintained at $85\\text{°F}$ ($30\\text{°C}$) by an immersed hot water coil. The hot water enters at $190\\text{°F}$ ($90\\text{°C}$) and leaves at $160\\text{°F}$ ($70\\text{°C}$). The logarithmic mean temperature difference is most nearly\u003c/p>","c":[["A","$89\\text{°F}$ ($49\\text{°C}$)"],["B","$96\\text{°F}$ ($53\\text{°C}$)"],["C","$111\\text{°F}$ ($60\\text{°C}$)"],["D","$127\\text{°F}$ ($66\\text{°C}$)"]],"a":"A","s":"\u003cp>The tank fluid is at a constant temperature, so $\\Delta T_1 = 190 - 85 = 105\\text{°F}$ and $\\Delta T_2 = 160 - 85 = 75\\text{°F}$.\u003c/p>\u003cp>$LMTD = \\dfrac{105 - 75}{\\ln(105/75)} = \\dfrac{30}{0.3365} = 89.2\\text{°F}$\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> A ($89\\text{°F}$)\u003c/p>"},{"t":"internal-combustion-engine","q":"\u003cp>An engine runs on the Otto cycle. The compression ratio is $10{:}1$. The total intake volume of the cylinders is $11\\text{ ft}^3$ ($0.3\\text{ m}^3$). Air enters at $14.2\\text{ psia}$ and $80\\text{°F}$ ($98\\text{ kPa}$ and $27\\text{°C}$). In two revolutions of the crank, after the compression strokes, $160\\text{ Btu}$ ($179\\text{ kJ}$) of energy is added.\u003c/p>\u003cp>(a) The temperature after the heat addition is most nearly\u003c/p>","c":[["A","$1290\\text{°R}$ ($720\\text{ K}$)"],["B","$1550\\text{°R}$ ($860\\text{ K}$)"],["C","$1750\\text{°R}$ ($970\\text{ K}$)"],["D","$2320\\text{°R}$ ($1340\\text{ K}$)"]],"a":"D","s":"\u003cp>Assume air with $k = 1.4$, $R = 53.35\\text{ ft-lbf/lbm-°R}$, $c_v = 0.1714\\text{ Btu/lbm-°R}$.\u003c/p>\u003col>\u003cli>Mass of air: $m = \\dfrac{pV}{RT} = \\dfrac{(14.2)(144)(11)}{(53.35)(539.67)} = 0.7812\\text{ lbm}$\u003c/li>\u003cli>After compression: $T_2 = 539.67(10)^{0.4} = 1355.6\\text{°R}$\u003c/li>\u003cli>Constant-volume heat addition: $\\Delta T = \\dfrac{160}{(0.7812)(0.1714)} = 1195\\text{°R}$\u003c/li>\u003cli>$T_3 = 1355.6 + 1195 = 2551\\text{°R}$\u003c/li>\u003c/ol>\u003cp>&gt; [!warning] Verification Note\u003cbr>&gt; Computed $T_3 \\approx 2551\\text{°R}$. No option is within 1%. The keyed option D ($2320\\text{°R}$) is the nearest and is retained.\u003c/p>\u003cp>\u003cstrong>Answer:\u003c/strong> D (keyed; computed $\\approx 2551\\text{°R}$)\u003c/p>"}], KEY="fenris-quiz-bsjps7-44";
+var SETDEF=25, QUICK=[10,25,50,100], GSEC0=20, RSEC0=6;
+var AUTO_MS=700, PASS=70, GRAPH_N=20, SLOW=90;
+var MODES={practice:["Practice","Instant feedback"],exam:["Exam","Score at the end"],flash:["Flash","Timed guess, reveal"],read:["Read","Answers shown"]};
+var TIERS=[[20,"LEGENDARY","max"],[15,"GODLIKE","max"],[10,"UNSTOPPABLE","fire"],[5,"ON FIRE","fire"],[3,"HOT STREAK","hot"]];
+/* G = settings + lifetime numbers (kept across sets); run = the current set (null = none) */
+var G={mode:"practice",shuf:"orig",size:SETDEF,gs:GSEC0,rs:RSEC0,auto:true,cols:false,used:{},cyc:1,life:{a:0,ok:0,best:0},hist:[]};
+var run=null,tmr=null,ftimer=null,autoT=null,timerEl=null,flashEl=null,flashBar=null,cmbEl=null,curPaint=null;
+var cFx="",cWas=0,fl={phase:"guess",end:0,dur:1,paused:false,left:0},ui={cs:false,cq:false,review:false,map:false};
+var app=document.getElementById("app");
+
+function mk(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+function typeset(el){if(window.renderMathInElement){try{renderMathInElement(el,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});}catch(e){}}}
+function fmt(ms){var s=Math.max(0,Math.floor(ms/1000)),m=Math.floor(s/60),x=s%60;return m+":"+(x<10?"0":"")+x;}
+function pct(ok,a){return a?Math.round(100*ok/a)+"%":"-";}
+function shuffleArr(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function stopAll(){
+  if(tmr){clearInterval(tmr);tmr=null;}
+  if(ftimer){clearInterval(ftimer);ftimer=null;}
+  if(autoT){clearTimeout(autoT);autoT=null;}
+}
+
+/* ---------- saved progress (per device, in this browser) ---------- */
+/* [CHANGE #13] saved state is v:3 = {G: settings + lifetime numbers + used/cyc/hist, run: the current set}. Older saves are ignored. */
+function lsGet(){try{return JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){return null;}}
+function lsSet(o){try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
+function elapsed(){return run?(run.finished?run.fin:run.el+(run.t0?Date.now()-run.t0:0)):0;}
+function save(){
+  if(run&&!run.finished&&run.t0){run.el=elapsed();run.t0=Date.now();}
+  lsSet({v:3,G:G,run:run});
+}
+/* time spent on each question: banked when you leave it or answer it (practice/flash stop the clock at the first answer) */
+function bank(){
+  if(!run||run.cur==null)return;
+  var i=run.cur;
+  if(!run.ts[i])run.qt[i]=(run.qt[i]||0)+Math.min(Date.now()-run.qs,300000);
+  run.qs=Date.now();
+}
+
+/* ---------- sets: pick N questions not asked yet this round ---------- */
+function usedN(){return Object.keys(G.used).length;}
+function makeView(sess,m){
+  var idx=sess.slice().sort(function(a,b){return a-b;});
+  if(m==="q")return shuffleArr(idx);
+  if(m==="t"){
+    var g=Object.create(null),keys=[],out=[];
+    idx.forEach(function(i){var t=DATA[i].t;if(!g[t]){g[t]=[];keys.push(t);}g[t].push(i);});
+    shuffleArr(keys);
+    keys.forEach(function(k){out=out.concat(shuffleArr(g[k]));});
+    return out;
+  }
+  return idx;
+}
+function pickSet(n){
+  n=Math.max(1,Math.min(DATA.length,n|0));
+  var fresh=[],i;
+  for(i=0;i<DATA.length;i++)if(!G.used[i])fresh.push(i);
+  shuffleArr(fresh);
+  var take=fresh.slice(0,n);
+  if(take.length<n){
+    /* the round ran out: use what is left, start the next round, top up from questions not just taken */
+    var got={};
+    take.forEach(function(x){got[x]=1;});
+    G.used={};G.cyc++;
+    var rest=[];
+    for(i=0;i<DATA.length;i++)if(!got[i])rest.push(i);
+    shuffleArr(rest);
+    take=take.concat(rest.slice(0,n-take.length));
+  }
+  take.forEach(function(x){G.used[x]=1;});
+  return take;
+}
+function newRun(mode,sess,view,retry){
+  return {mode:mode,sess:sess,view:view,idx:0,picks:{},skip:{},tout:{},qt:{},ts:{},combo:0,best:0,el:0,t0:Date.now(),finished:false,fin:0,logged:false,retry:!!retry,gs:G.gs,rs:G.rs,cur:null,qs:0};
+}
+function startRun(mode,n){
+  stopAll();
+  var s=pickSet(n);
+  run=newRun(mode,s,makeView(s,G.shuf),false);
+  cFx="";ui.review=false;
+  save();show();window.scrollTo(0,0);
+}
+function validSess(s){
+  if(!Array.isArray(s)||!s.length||s.length>DATA.length)return false;
+  var seen={};
+  for(var k=0;k<s.length;k++){var x=s[k];if(typeof x!=="number"||x<0||x>=DATA.length||x%1!==0||seen[x])return false;seen[x]=1;}
+  return true;
+}
+function isPerm(v,s){
+  if(!Array.isArray(v)||!Array.isArray(s)||v.length!==s.length)return false;
+  var seen={},inS={},k;
+  for(k=0;k<s.length;k++)inS[s[k]]=1;
+  for(k=0;k<v.length;k++){var x=v[k];if(typeof x!=="number"||!inS[x]||seen[x])return false;seen[x]=1;}
+  return true;
+}
+function validRun(r){
+  if(!r||typeof r!=="object"||!MODES[r.mode]||!validSess(r.sess)||!isPerm(r.view,r.sess))return false;
+  ["picks","skip","tout","qt","ts"].forEach(function(k){if(!r[k]||typeof r[k]!=="object")r[k]={};});
+  r.idx=(typeof r.idx==="number"&&r.idx>=0&&r.idx<r.view.length)?r.idx:0;
+  r.combo=+r.combo||0;r.best=+r.best||0;r.el=+r.el||0;r.fin=+r.fin||0;
+  r.gs=Math.max(3,+r.gs||GSEC0);r.rs=Math.max(1,+r.rs||RSEC0);
+  r.finished=!!r.finished;r.logged=!!r.logged;r.retry=!!r.retry;
+  r.t0=Date.now();r.cur=null;r.qs=0;
+  return true;
+}
+(function load(){
+  var sv=lsGet();
+  if(!sv||sv.v!==3||!sv.G)return;
+  var g=sv.G;
+  if(MODES[g.mode])G.mode=g.mode;
+  if(["orig","q","t"].indexOf(g.shuf)>=0)G.shuf=g.shuf;
+  if(g.size>=1)G.size=g.size|0;
+  if(g.gs>=3)G.gs=+g.gs;
+  if(g.rs>=1)G.rs=+g.rs;
+  G.auto=g.auto!==false;G.cols=!!g.cols;
+  if(g.used&&typeof g.used==="object")Object.keys(g.used).forEach(function(k){var n=+k;if(n>=0&&n<DATA.length&&n%1===0)G.used[n]=1;});
+  if(typeof g.cyc==="number"&&g.cyc>=1)G.cyc=g.cyc;
+  if(g.life&&typeof g.life==="object"){G.life.a=+g.life.a||0;G.life.ok=+g.life.ok||0;G.life.best=+g.life.best||0;}
+  if(Array.isArray(g.hist))G.hist=g.hist.filter(function(h){return h&&typeof h.p==="number"&&typeof h.ok==="number"&&typeof h.n==="number";}).slice(-60);
+  if(validRun(sv.run))run=sv.run;
+  if(G.cols)document.body.className="cols";
+})();
+
+/* ---------- answers, combo streak, win rate ---------- */
+function answered(i){return !!(run.picks[i]||run.tout[i]);}
+function stats(){
+  var a=0,ok=0;
+  run.view.forEach(function(i){var p=run.picks[i];if(p){a++;if(p===DATA[i].a)ok++;}else if(run.tout[i])a++;});
+  return {n:run.view.length,a:a,ok:ok};
+}
+/* record: called ONCE per question on its first answer in Practice / Flash (a time-out or "Show answer" counts as wrong).
+   Exam adds to the lifetime numbers when the set is finished (see finish). */
+function record(i,ok){
+  cWas=run.combo;
+  G.life.a++;
+  if(ok){
+    G.life.ok++;run.combo++;
+    if(run.combo>run.best)run.best=run.combo;
+    if(run.combo>G.life.best)G.life.best=run.combo;
+    cFx="pop";
+  }else{run.combo=0;cFx=cWas>=2?"lost":"";}
+}
+function drawCombo(){
+  if(!cmbEl)return;
+  var fx=cFx;cFx="";
+  cmbEl.className="fq-combo";void cmbEl.offsetWidth;cmbEl.innerHTML="";
+  var c=run.combo,tier=null,k;
+  for(k=0;k<TIERS.length;k++){if(c>=TIERS[k][0]){tier=TIERS[k];break;}}
+  var left=mk("span");
+  if(fx==="lost"){cmbEl.className="fq-combo lost";left.innerHTML="<b>\ud83d\udca5 Combo broken at x"+cWas+"</b>";}
+  else if(c>0){
+    cmbEl.className="fq-combo"+(tier?" "+tier[2]:"")+(fx==="pop"?" pop":"");
+    left.innerHTML="<b>"+(c>=5?"\ud83d\udd25 ":"\u26a1 ")+"x"+c+"</b>"+(tier?" "+tier[1]:"");
+  }else{left.className="fq-muted";left.textContent="Combo x0 \u00b7 answer correctly to start a streak";}
+  cmbEl.appendChild(left);
+  var s=stats(),right=mk("span","fq-muted");
+  right.style.marginLeft="auto";
+  right.textContent=(s.a?pct(s.ok,s.a)+" ("+s.ok+"/"+s.a+")":"")+(run.best>0?(s.a?" \u00b7 ":"")+"best x"+run.best:"");
+  cmbEl.appendChild(right);
+}
+
+/* ---------- screen router ---------- */
+function show(){
+  if(!run){home();return;}
+  if(run.finished){results();return;}
+  if(!run.t0)run.t0=Date.now();
+  if(run.mode==="read"){readView();return;}
+  if(run.mode==="flash"){
+    while(run.idx<run.view.length&&answered(run.view[run.idx]))run.idx++;
+    if(run.idx>=run.view.length){finish();return;}
+  }
+  question();
+}
+function quit(){
+  bank();
+  if(run&&!run.finished){run.el=elapsed();run.t0=0;}
+  save();stopAll();home();window.scrollTo(0,0);
+}
+function nextOpen(){
+  var n=run.view.length;
+  for(var k=1;k<n;k++){var j=(run.idx+k)%n;if(!answered(run.view[j]))return j;}
+  return -1;
+}
+function advance(){
+  stopAll();
+  if(run.idx<run.view.length-1){run.idx++;question();}else finish();
+}
+function finish(){
+  if(!run||run.finished)return;
+  bank();
+  run.finished=true;run.fin=elapsed();
+  stopAll();
+  var s=stats();
+  if(run.mode==="exam"){   /* exam adds to the lifetime numbers only now */
+    run.view.forEach(function(i){if(run.picks[i]){G.life.a++;if(run.picks[i]===DATA[i].a)G.life.ok++;}});
+  }
+  if(!run.logged&&s.a>0){   /* a set with ZERO answers is not logged */
+    run.logged=true;
+    G.hist.push({w:Date.now(),ok:s.ok,n:s.n,p:100*s.ok/s.n,m:run.mode});
+    if(G.hist.length>60)G.hist=G.hist.slice(-60);
+  }
+  save();results();window.scrollTo(0,0);
+}
+
+/* ---------- question screen (Practice / Exam / Flash) ---------- */
+function question(){
+  stopAll();app.innerHTML="";
+  var mode=run.mode,flash=mode==="flash",practice=mode==="practice"||flash,exam=mode==="exam";
+  var i=run.view[run.idx],d=DATA[i];
+  bank();run.cur=i;run.qs=Date.now();
+  ui.cs=false;ui.cq=false;
+  var shownAt=Date.now();
+  if(flash){fl.phase="guess";fl.paused=false;fl.dur=run.gs*1000;fl.end=Date.now()+fl.dur;}
+  app.className="";
+
+  var head=mk("div","fq-head"),hl=mk("span","fq-hl");
+  hl.textContent=MODES[mode][0]+(run.retry?" (missed)":"")+" \u00b7 "+(run.idx+1)+" of "+run.view.length;
+  timerEl=mk("span","fq-timer");
+  head.appendChild(hl);head.appendChild(timerEl);app.appendChild(head);
+  var tickT=function(){if(!timerEl||!timerEl.isConnected)return;timerEl.textContent="Time "+fmt(elapsed());};
+  tickT();tmr=setInterval(tickT,1000);
+
+  var strip=mk("div","fq-strip"),segs=run.view.map(function(){var s=mk("div");strip.appendChild(s);return s;});
+  app.appendChild(strip);
+  function segColor(x){
+    if(practice&&answered(x))return run.picks[x]===DATA[x].a?"var(--ok)":"var(--bad)";
+    if(run.picks[x])return "var(--acc)";
+    if(run.skip[x])return "var(--orange)";
+    return "var(--bd)";
+  }
+
+  /* question map: built only while open */
+  var mapDet=null,nav=null,mapBtns=null,mapSum=null;
+  if(!flash){
+    mapDet=mk("details");if(ui.map)mapDet.open=true;
+    mapSum=mk("summary","fq-muted");mapDet.appendChild(mapSum);
+    mapDet.appendChild(mk("div","fq-muted",practice?"Green = correct, red = wrong, dashed = not answered, orange = skipped.":"Filled = answered, dashed = not answered, orange = skipped."));
+    nav=mk("div","fq-nav");mapDet.appendChild(nav);
+    app.appendChild(mapDet);
+  }
+  function mapState(x,j){
+    var c=[];
+    if(practice&&answered(x))c.push(run.picks[x]===DATA[x].a?"ok":"bad");
+    else if(run.picks[x])c.push("pick");
+    else if(run.skip[x])c.push("skip");
+    else c.push("todo");
+    if(j===run.idx)c.push("cur");
+    return c.join(" ");
+  }
+  function buildMap(){
+    if(mapBtns)return;
+    mapBtns=run.view.map(function(x,j){
+      var b=mk("button");b.type="button";b.textContent=String(j+1);
+      b.onclick=function(){run.idx=j;ui.review=false;question();};
+      nav.appendChild(b);return b;
+    });
+    paintMap();
+  }
+  function paintMap(){
+    var s=stats();
+    segs.forEach(function(g,j){g.style.background=segColor(run.view[j]);g.style.height=j===run.idx?"10px":"6px";});
+    if(!mapDet)return;
+    var skipN=0;run.view.forEach(function(x){if(!run.picks[x]&&!run.tout[x]&&run.skip[x])skipN++;});
+    mapSum.textContent="Question map: "+s.a+" answered, "+(s.n-s.a)+" not answered"+(skipN?" ("+skipN+" skipped)":"");
+    if(mapBtns)mapBtns.forEach(function(b,j){b.className=mapState(run.view[j],j);});
+  }
+  if(mapDet){mapDet.ontoggle=function(){ui.map=mapDet.open;if(mapDet.open)buildMap();};if(ui.map)buildMap();}
+
+  cmbEl=(practice)?mk("div","fq-combo"):null;
+  if(cmbEl)app.appendChild(cmbEl);
+
+  var qbox=mk("div","fq-qbox");
+  qbox.appendChild(mk("div","meta",d.t+" \u00b7 Q"+(i+1)));
+  qbox.appendChild(mk("div","q",d.q));
+  app.appendChild(qbox);
+
+  flashEl=null;flashBar=null;
+  if(flash){
+    flashEl=mk("div","fl-time");
+    var wrap=mk("div","fl-bar");flashBar=mk("div");wrap.appendChild(flashBar);
+    app.appendChild(flashEl);app.appendChild(wrap);
+  }
+
+  var btns=d.c.map(function(ch){
+    var l=ch[0],b=mk("button","fq-btn");b.type="button";
+    b.appendChild(mk("strong",null,l+"."));b.appendChild(mk("span",null,ch[1]));
+    b.onclick=function(){
+      if(Date.now()-shownAt<250)return;   /* ignore a stray double tap right after the question is drawn */
+      if(flash){
+        if(fl.phase!=="guess"||fl.paused)return;
+        run.picks[i]=l;bank();run.ts[i]=1;record(i,l===d.a);toReveal();return;
+      }
+      if(practice&&answered(i))return;
+      ui.cs=false;
+      if(exam){run.picks[i]=(run.picks[i]===l)?null:l;if(run.picks[i])delete run.skip[i];}
+      else{run.picks[i]=l;delete run.skip[i];bank();run.ts[i]=1;record(i,l===d.a);}
+      paint();
+      /* auto-next: a CORRECT first answer in Practice jumps to the next open question after a short pause */
+      if(practice&&!flash&&l===d.a&&G.auto){
+        var my=run.idx;
+        autoT=setTimeout(function(){
+          autoT=null;
+          if(!run||run.finished||!app.isConnected||run.idx!==my)return;
+          var nx=nextOpen();
+          if(nx<0)return;   /* nothing left open: stay, press Finish yourself */
+          cFx="pop";run.idx=nx;question();
+        },AUTO_MS);
+      }
+    };
+    app.appendChild(b);
+    return {b:b,l:l};
+  });
+  var fb=mk("div"),dyn=mk("div");
+  app.appendChild(fb);app.appendChild(dyn);
+
+  function drawDyn(){
+    save();
+    dyn.innerHTML="";
+    var left=[];
+    run.view.forEach(function(x,j){if(!answered(x))left.push(j);});
+    var lastQ=run.idx===run.view.length-1;
+    function chips(parent,list){
+      var c=mk("div","fq-nav");
+      list.slice(0,40).forEach(function(j){
+        var b=mk("button",run.skip[run.view[j]]?"skip":"todo");b.type="button";b.textContent=String(j+1);
+        b.onclick=function(){run.idx=j;ui.review=false;question();};
+        c.appendChild(b);
+      });
+      parent.appendChild(c);
+      if(list.length>40)parent.appendChild(mk("div","fq-muted","+"+(list.length-40)+" more"));
+    }
+    if(!flash&&left.length&&(ui.review||lastQ)){
+      var warn=mk("div","fq-notice");
+      warn.appendChild(mk("div",null,left.length===1?"1 question is not answered yet.":left.length+" questions are not answered yet."));
+      chips(warn,left);dyn.appendChild(warn);
+    }
+    var sk=[];
+    run.view.forEach(function(x,j){if(!run.picks[x]&&!run.tout[x]&&run.skip[x])sk.push(j);});
+    if(!flash&&sk.length&&!(left.length&&(ui.review||lastQ))){
+      var sb=mk("div","fq-notice");
+      sb.appendChild(mk("div",null,"Skipped ("+sk.length+"): tap to go back"));
+      chips(sb,sk);dyn.appendChild(sb);
+    }
+    var ctl=mk("div","fq-row");ctl.style.marginTop="12px";dyn.appendChild(ctl);
+    function btn(text,fn,title){var b=mk("button","tb");b.type="button";b.textContent=text;if(title)b.title=title;b.onclick=fn;ctl.appendChild(b);return b;}
+    var un=left.length;
+    if(ui.cs){
+      ctl.appendChild(mk("span",null,un?"Submit with "+un+" unanswered? They count as wrong.":"Submit now? Answers can't be changed afterwards."));
+      btn("Yes, submit",function(){finish();});
+      btn("Cancel",function(){ui.cs=false;drawDyn();});
+      return;
+    }
+    if(ui.cq){
+      var nAns=stats().a;
+      ctl.appendChild(mk("span",null,"Quit this set?"));
+      btn("Cancel",function(){
+        if(flash&&fl.paused){fl.end=Date.now()+fl.left;fl.paused=false;}
+        ui.cq=false;drawDyn();
+      });
+      btn("Quit (resume later)",quit);
+      if(nAns>0){
+        var fin=btn(un?"Finish and score ("+un+" unanswered)":"Finish and score",function(){
+          if(un&&!fin.dataset.armed){fin.dataset.armed="1";fin.textContent="Tap again: "+un+" unanswered count as wrong";return;}
+          finish();
+        });
+      }else ctl.appendChild(mk("span","fq-muted","Nothing answered yet, so there is no score to record."));
+      return;
+    }
+    if(flash){
+      btn(fl.paused?"\u25b6 Resume":"\u23f8 Pause",function(){
+        if(fl.paused){fl.end=Date.now()+fl.left;fl.paused=false;}
+        else{fl.left=Math.max(0,fl.end-Date.now());fl.paused=true;}
+        drawDyn();tickF();
+      });
+      btn(fl.phase==="guess"?"Show answer":"Next \u25b6",function(){if(fl.phase==="guess")toReveal();else advance();});
+      btn("\u2715",function(){
+        if(!fl.paused){fl.left=Math.max(0,fl.end-Date.now());fl.paused=true;}
+        ui.cq=true;drawDyn();
+      },"Quit");
+      return;
+    }
+    var prev=btn("\u2190",function(){run.idx--;ui.review=false;question();},"Previous");
+    prev.disabled=run.idx===0;
+    var next=btn("\u2192",function(){run.idx++;ui.review=false;question();},"Next");
+    next.disabled=lastQ;
+    var others=left.filter(function(j){return j!==run.idx;});
+    var skip=btn("Skip",function(){
+      if(answered(i)||!others.length)return;
+      run.skip[i]=1;
+      var after=others.filter(function(j){return j>run.idx;})[0];
+      run.idx=after!==undefined?after:others[0];
+      ui.review=false;question();
+    });
+    skip.disabled=!(!answered(i)&&others.length);
+    if(practice){
+      btn(G.auto?"Auto-next: on":"Auto-next: off",function(){G.auto=!G.auto;if(autoT){clearTimeout(autoT);autoT=null;}drawDyn();},"After a correct answer, go to the next question automatically");
+    }
+    btn("\u2715",function(){ui.cq=true;ui.cs=false;drawDyn();},"Quit");
+    var f=btn(un?(practice?"Finish":"Submit")+" ("+un+" unanswered)":(practice?"Finish":"Submit"),function(){ui.cs=true;drawDyn();});
+    f.style.marginLeft="auto";
+  }
+  function paint(){
+    var ans=answered(i),shown=practice&&(flash?fl.phase==="reveal":ans);
+    btns.forEach(function(x){
+      x.b.className="fq-btn";
+      x.b.disabled=(flash&&fl.phase!=="guess")||(practice&&ans&&!flash);
+      if(shown){if(x.l===d.a)x.b.className+=" ok";else if(x.l===run.picks[i])x.b.className+=" bad";}
+      else if(run.picks[i]===x.l)x.b.className+=" pick";
+    });
+    fb.innerHTML="";
+    if(exam)fb.appendChild(mk("div","fq-muted","Tap the selected choice again to clear it. Not final until you submit."));
+    if(shown){
+      var r=mk("div","fq-res");
+      if(run.picks[i]===d.a){r.textContent="Correct.";r.className+=" good";}
+      else{r.textContent=(run.picks[i]?"Incorrect. ":(run.tout[i]?"Time's up. ":"Not answered. "))+"Answer: "+d.a;r.className+=" nope";}
+      fb.appendChild(r);
+      if(d.s){
+        var det=mk("details","fq-sol");if(flash)det.open=true;
+        det.appendChild(mk("summary",null,"Solution"));det.appendChild(mk("div",null,d.s));
+        fb.appendChild(det);typeset(fb);
+      }
+    }
+    drawCombo();paintMap();drawDyn();
+  }
+  curPaint=paint;
+  paint();
+  typeset(app);
+  if(flash){ftimer=setInterval(tickF,250);tickF();}
+}
+function toReveal(){
+  var i=run.view[run.idx];
+  if(!run.picks[i]){run.tout[i]=1;bank();run.ts[i]=1;record(i,false);}
+  fl.phase="reveal";fl.paused=false;fl.dur=run.rs*1000;fl.end=Date.now()+fl.dur;
+  if(curPaint)curPaint();
+  tickF();
+}
+function tickF(){
+  if(!run||run.mode!=="flash"||!flashEl||!flashEl.isConnected){if(ftimer){clearInterval(ftimer);ftimer=null;}return;}
+  var left=fl.paused?fl.left:fl.end-Date.now();
+  flashEl.textContent=(fl.phase==="guess"?"Guess: ":"Next in ")+Math.max(0,Math.ceil(left/1000))+"s"+(fl.paused?" \u00b7 paused":"");
+  flashBar.style.width=Math.max(0,Math.min(100,100*left/fl.dur))+"%";
+  if(fl.paused||left>0)return;
+  if(fl.phase==="guess")toReveal();else advance();
+}
+
+/* ---------- results screen ---------- */
+function reviewItem(parent,i,num){
+  var d=DATA[i],det=mk("details");
+  var sm=mk("summary","fq-muted");
+  sm.textContent="Q"+num+" \u00b7 "+d.t+" \u00b7 you: "+(run.picks[i]||"none")+" \u00b7 answer: "+d.a+" \u00b7 "+Math.round((run.qt[i]||0)/1000)+"s";
+  det.appendChild(sm);
+  var done=false;
+  det.ontoggle=function(){
+    if(!det.open||done)return;done=true;
+    det.appendChild(mk("div","q",d.q));
+    d.c.forEach(function(ch){var row=mk("div",null,"<strong>"+ch[0]+".</strong> "+ch[1]);if(ch[0]===d.a)row.style.fontWeight="600";det.appendChild(row);});
+    if(d.s)det.appendChild(mk("div","fq-sol",d.s));
+    typeset(det);
+  };
+  parent.appendChild(det);
+}
+function results(){
+  stopAll();app.innerHTML="";app.className="";
+  var v=run.view,n=v.length,ok=0,miss=[],byT={},totT=0;
+  v.forEach(function(i){
+    var t=DATA[i].t,o=byT[t]||(byT[t]={ok:0,n:0,ms:0});
+    o.n++;o.ms+=run.qt[i]||0;totT+=run.qt[i]||0;
+    if(run.picks[i]===DATA[i].a){ok++;o.ok++;}else miss.push(i);
+  });
+  var s=stats();
+  app.appendChild(mk("h3",null,MODES[run.mode][0]+(run.retry?" (missed)":"")+": "+ok+" of "+n+" ("+Math.round(100*ok/n)+"%)"));
+  app.appendChild(mk("div","fq-muted","Time "+fmt(run.fin)+" \u00b7 avg per question "+fmt(Math.round(totT/n))));
+  app.appendChild(mk("div","fq-muted","Win rate: "+s.ok+"/"+s.a+" answered ("+pct(s.ok,s.a)+")"+(run.mode!=="exam"&&run.best?" \u00b7 Best combo x"+run.best:"")));
+  var tb=mk("table"),hr=mk("tr");
+  ["Topic","Correct","Items","%","Avg time"].forEach(function(h){hr.appendChild(mk("th",null,h));});
+  tb.appendChild(hr);
+  Object.keys(byT).sort(function(a,b){return byT[a].ok/byT[a].n-byT[b].ok/byT[b].n;}).forEach(function(t){
+    var o=byT[t],r=mk("tr");
+    [t,String(o.ok),String(o.n),Math.round(100*o.ok/o.n)+"%",fmt(Math.round(o.ms/o.n))].forEach(function(x){var c=mk("td");c.textContent=x;r.appendChild(c);});
+    tb.appendChild(r);
+  });
+  app.appendChild(tb);
+  var slow=v.filter(function(i){return run.picks[i]===DATA[i].a&&(run.qt[i]||0)>SLOW*1000;}).sort(function(a,b){return run.qt[b]-run.qt[a];});
+  if(slow.length){
+    app.appendChild(mk("h4",null,"Correct but slow (over "+SLOW+"s): "+slow.length));
+    slow.slice(0,15).forEach(function(i){var r=mk("div");r.textContent="Q"+(v.indexOf(i)+1)+" \u00b7 "+DATA[i].t+" \u00b7 "+Math.round(run.qt[i]/1000)+"s";app.appendChild(r);});
+  }
+  if(miss.length){
+    app.appendChild(mk("h4",null,"To review ("+miss.length+")"));
+    miss.forEach(function(i){reviewItem(app,i,v.indexOf(i)+1);});
+  }
+  var ctl=mk("div","fq-row");ctl.style.marginTop="12px";
+  if(miss.length){
+    var rb=mk("button","tb");rb.type="button";rb.textContent="Retry missed";
+    rb.onclick=function(){
+      var m=run.mode==="read"?"practice":run.mode,vv=run.view.filter(function(i){return miss.indexOf(i)>=0;});
+      run=newRun(m,vv.slice(),vv,true);cFx="";ui.review=false;save();show();window.scrollTo(0,0);
+    };
+    ctl.appendChild(rb);
+  }
+  var nb=mk("button","tb on");nb.type="button";nb.textContent="Next set";
+  nb.onclick=function(){run=null;save();home();window.scrollTo(0,0);};
+  ctl.appendChild(nb);
+  app.appendChild(ctl);
+  typeset(app);
+}
+
+/* ---------- Read view (every answer and solution shown, can be printed) ---------- */
+function readView(){
+  stopAll();app.innerHTML="";app.className="read";
+  var head=mk("div","fq-row noprint");
+  var t=mk("span","fq-muted");t.textContent="Read \u00b7 "+run.view.length+" questions";head.appendChild(t);
+  function btn(text,fn){var b=mk("button","tb");b.type="button";b.textContent=text;b.onclick=fn;head.appendChild(b);return b;}
+  btn("Home",function(){app.className="";quit();});
+  btn("Print",function(){window.print();});
+  var lab=mk("label","fq-muted"),cb=document.createElement("input");cb.type="checkbox";cb.checked=!!G.cols;
+  cb.onchange=function(){G.cols=cb.checked;document.body.className=G.cols?"cols":"";save();};
+  lab.appendChild(cb);lab.appendChild(document.createTextNode(" 2 columns (print)"));head.appendChild(lab);
+  app.appendChild(head);
+  var last=null;
+  run.view.forEach(function(i,j){
+    var d=DATA[i];
+    if(G.shuf==="t"&&d.t!==last){last=d.t;var h=mk("h2","th");h.textContent=last;app.appendChild(h);}
+    var c=mk("section","fq-qc");
+    c.appendChild(mk("div","meta","Q"+(j+1)+" \u00b7 "+d.t));
+    c.appendChild(mk("div","q",d.q));
+    d.c.forEach(function(ch){
+      var b=mk("div","fq-btn"+(ch[0]===d.a?" ok":""));
+      b.appendChild(mk("strong",null,ch[0]+"."));b.appendChild(mk("span",null,ch[1]));c.appendChild(b);
+    });
+    c.appendChild(mk("div","fq-res","Answer: "+d.a));
+    if(d.s){var det=mk("details","fq-sol");det.open=true;det.appendChild(mk("summary",null,"Solution"));det.appendChild(mk("div",null,d.s));c.appendChild(det);}
+    app.appendChild(c);
+  });
+  save();typeset(app);
+}
+
+/* ---------- home (dashboard + setup) ---------- */
+function drawGraph(slot){
+  var rows=G.hist;
+  if(!rows.length){slot.appendChild(mk("div","fq-muted fq-center","No scores yet. Finish a set and it shows up here."));return;}
+  var rec=rows.slice(-GRAPH_N);
+  var stt=mk("div","fq-stats");
+  function st(label,val){var dd=mk("div","fq-stat");var b=mk("b");b.textContent=val;var sp=mk("span","fq-muted");sp.textContent=label;dd.appendChild(b);dd.appendChild(sp);stt.appendChild(dd);}
+  var sum=0,best=0;
+  rec.forEach(function(r){sum+=r.p;if(r.p>best)best=r.p;});
+  st("last",Math.round(rec[rec.length-1].p)+"%");
+  st("avg (last "+rec.length+")",Math.round(sum/rec.length)+"%");
+  st("best",Math.round(best)+"%");
+  st("win rate",pct(G.life.ok,G.life.a));
+  st("sets logged",String(rows.length));
+  slot.appendChild(stt);
+  var W=320,H=84,PL=26,PR=10,PT=8,PB=8,NS="http://www.w3.org/2000/svg";
+  var svg=document.createElementNS(NS,"svg");
+  svg.setAttribute("viewBox","0 0 "+W+" "+H);
+  svg.setAttribute("style","width:100%;max-width:380px;height:auto;display:block;margin:6px auto");
+  function x(i){return rec.length===1?(PL+W-PR)/2:PL+i*(W-PL-PR)/(rec.length-1);}
+  function y(vv){return PT+(100-vv)/100*(H-PT-PB);}
+  function add(tag,attrs,style){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(style)e.setAttribute("style",style);svg.appendChild(e);return e;}
+  var defs=add("defs",{});
+  var grad=document.createElementNS(NS,"linearGradient");
+  grad.setAttribute("id","fqGrad");grad.setAttribute("x1","0");grad.setAttribute("y1","0");grad.setAttribute("x2","0");grad.setAttribute("y2","1");
+  [["0",".35"],["1","0"]].forEach(function(p){var s=document.createElementNS(NS,"stop");s.setAttribute("offset",p[0]);s.setAttribute("style","stop-color:var(--acc);stop-opacity:"+p[1]);grad.appendChild(s);});
+  defs.appendChild(grad);
+  [0,50,100].forEach(function(vv){
+    add("line",{x1:PL,x2:W-PR,y1:y(vv),y2:y(vv)},"stroke:var(--bd);stroke-width:1");
+    var lb=add("text",{x:PL-4,y:y(vv)+3,"text-anchor":"end","font-size":8},"fill:var(--mut)");lb.textContent=String(vv);
+  });
+  add("line",{x1:PL,x2:W-PR,y1:y(PASS),y2:y(PASS)},"stroke:var(--orange);stroke-width:1;stroke-dasharray:3 3;opacity:.8");
+  var pl=add("text",{x:PL-4,y:y(PASS)+3,"text-anchor":"end","font-size":8},"fill:var(--orange)");pl.textContent=String(PASS);
+  var pts=rec.map(function(r,i){return x(i)+","+y(r.p);});
+  if(rec.length>1)add("polygon",{points:x(0)+","+y(0)+" "+pts.join(" ")+" "+x(rec.length-1)+","+y(0)},"fill:url(#fqGrad);stroke:none");
+  add("polyline",{points:pts.join(" "),fill:"none"},"stroke:var(--acc);stroke-width:2;stroke-linejoin:round;stroke-linecap:round");
+  rec.forEach(function(r,i){
+    var lastD=i===rec.length-1,good=r.p>=PASS;
+    var c=add("circle",{cx:x(i),cy:y(r.p),r:lastD?4.5:3},"fill:"+(good?"var(--ok)":"var(--orange)")+";stroke:"+(lastD?"var(--bg)":"none")+";stroke-width:"+(lastD?1.5:0));
+    var tt=document.createElementNS(NS,"title");
+    tt.textContent=new Date(r.w).toLocaleString()+" \u00b7 "+(MODES[r.m]?MODES[r.m][0]:"")+" \u00b7 "+r.ok+"/"+r.n+" ("+Math.round(r.p)+"%)";
+    c.appendChild(tt);
+  });
+  slot.appendChild(svg);
+  slot.appendChild(mk("div","fq-muted fq-center","Dashed line = "+PASS+"% \u00b7 green = pass \u00b7 orange = below. Tap a dot for details."));
+}
+function home(){
+  stopAll();app.innerHTML="";app.className="";
+  var tot=DATA.length,left=tot-usedN();
+  app.appendChild(mk("div","fq-muted fq-center","<b>"+tot+"</b> questions in the bank \u00b7 Round "+G.cyc+": "+(tot-left)+" asked, "+left+" not asked yet"));
+  if(run&&!run.finished){
+    var s=stats();
+    var nb=mk("div","fq-notice");
+    nb.appendChild(mk("div",null,"Unfinished set: "+MODES[run.mode][0]+(run.retry?" (missed)":"")+" \u00b7 "+s.a+" of "+s.n+" answered"));
+    var rr=mk("div","fq-row");
+    var rs=mk("button","tb");rs.type="button";rs.textContent="Resume";
+    rs.onclick=function(){run.t0=Date.now();show();window.scrollTo(0,0);};
+    var ds=mk("button","tb");ds.type="button";ds.textContent="Discard";
+    ds.onclick=function(){if(ds.textContent==="Discard"){ds.textContent="Really discard?";return;}run=null;save();home();};
+    rr.appendChild(rs);rr.appendChild(ds);nb.appendChild(rr);app.appendChild(nb);
+  }
+  app.appendChild(mk("div","fq-h",null)).textContent="Recent scores";
+  var slot=mk("div");app.appendChild(slot);drawGraph(slot);
+
+  var setup=mk("div","fq-setup");app.appendChild(setup);
+  function row(label){var r=mk("div","fq-row"),sp=mk("span","fq-rl");sp.textContent=label;r.appendChild(sp);setup.appendChild(r);return r;}
+  var mr=row("Mode"),grid=mk("div","fq-grid");mr.appendChild(grid);
+  var cards={};
+  var flashRow=null;
+  function sync(){
+    Object.keys(cards).forEach(function(k){cards[k].className="fq-card"+(G.mode===k?" on":"");});
+    if(flashRow)flashRow.style.display=G.mode==="flash"?"":"none";
+  }
+  Object.keys(MODES).forEach(function(k){
+    var b=mk("button","fq-card");b.type="button";
+    b.appendChild(mk("span","fq-ct",MODES[k][0]));b.appendChild(mk("span","fq-cd",MODES[k][1]));
+    b.onclick=function(){G.mode=k;sync();save();};
+    cards[k]=b;grid.appendChild(b);
+  });
+  var qr=row("Questions"),inp=document.createElement("input");
+  inp.type="number";inp.min="1";inp.max=String(tot);inp.value=String(Math.min(tot,G.size));
+  qr.appendChild(inp);
+  QUICK.forEach(function(q){
+    if(q>tot)return;
+    var b=mk("button","tb");b.type="button";b.textContent=String(q);b.onclick=function(){inp.value=String(q);};qr.appendChild(b);
+  });
+  var allb=mk("button","tb");allb.type="button";allb.textContent="All "+tot;allb.onclick=function(){inp.value=String(tot);};qr.appendChild(allb);
+  var or=row("Order"),osel=document.createElement("select");
+  [["orig","Original order"],["q","Shuffle questions"],["t","Shuffle topics"]].forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];osel.appendChild(op);});
+  osel.value=G.shuf;osel.onchange=function(){G.shuf=osel.value;save();};or.appendChild(osel);
+  flashRow=row("Guess sec");
+  var gI=document.createElement("input");gI.type="number";gI.min="3";gI.value=String(G.gs);flashRow.appendChild(gI);
+  flashRow.appendChild(mk("span","fq-muted","then reveal for"));
+  var rI=document.createElement("input");rI.type="number";rI.min="1";rI.value=String(G.rs);flashRow.appendChild(rI);
+  flashRow.appendChild(mk("span","fq-muted","sec"));
+  sync();
+  var adv=mk("details");adv.style.margin="6px 0";
+  adv.appendChild(mk("summary","fq-muted","More options (round, win rate)"));
+  var ar=mk("div","fq-row");adv.appendChild(ar);
+  var rb=mk("button","tb");rb.type="button";rb.textContent="Restart round";
+  rb.onclick=function(){if(confirm("Mark every question as not asked yet and start again from Round 1?")){G.used={};G.cyc=1;save();home();}};
+  var wb=mk("button","tb");wb.type="button";wb.textContent="Reset win rate and scores";
+  wb.onclick=function(){if(confirm("Clear the lifetime win rate, best combo and the score graph?")){G.life={a:0,ok:0,best:0};G.hist=[];save();home();}};
+  ar.appendChild(rb);ar.appendChild(wb);setup.appendChild(adv);
+  var msg=mk("div","fq-muted"),go=mk("button","tb on");
+  go.type="button";go.textContent="Start set";go.style.marginTop="6px";
+  go.onclick=function(){
+    var n=parseInt(inp.value,10);
+    if(!(n>=1)){msg.textContent="Type a number from 1 to "+tot+".";return;}
+    if(run&&!run.finished&&!confirm("You have an unfinished set. Start a new one and discard it?"))return;
+    G.size=Math.min(n,tot);G.gs=Math.max(3,parseInt(gI.value,10)||GSEC0);G.rs=Math.max(1,parseInt(rI.value,10)||RSEC0);
+    startRun(G.mode,G.size);
+  };
+  setup.appendChild(go);setup.appendChild(msg);
+  save();
+}
+
+window.addEventListener("load",function(){typeset(app);});
+show();
+</script></body></html>
